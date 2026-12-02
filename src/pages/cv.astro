@@ -9,7 +9,7 @@ import '../styles/global.css';
 import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
 import memoji from '../assets/photos/memoji.png';
-import { anneeDebut, moisAnnee, typo } from '../lib/texte';
+import { anneeDebut, expliquerVersion, moisAnnee, typo } from '../lib/texte';
 
 const profil = (await getEntry('profil', 'sylvain'))!.data;
 const parcours = (await getCollection('parcours'))
@@ -26,6 +26,9 @@ const projets = (await getCollection('projets'))
   .sort((a, b) => a.ordre - b.ordre);
 
 const majeure = profil.version.split('.')[0];
+// Sur le CV, des dates que les logiciels de tri (ATS) savent lire :
+// « 2025 → auj. » devient « 2025 – aujourd'hui ».
+const periodeCv = (p: string) => p.replace(/\s*→\s*/g, ' – ').replace(/auj\.$/, 'aujourd’hui');
 ---
 
 <!doctype html>
@@ -53,10 +56,6 @@ const majeure = profil.version.split('.')[0];
 
       <div class="feuille__contenu">
         <header class="bloc">
-          <div class="bloc__marge version">
-            <span class="version__num">v{majeure}</span>
-            <span>{moisAnnee(profil.majLe)}</span>
-          </div>
           <div class="bloc__corps identite">
             <h1>{profil.nom}</h1>
             <p class="identite__titre">{profil.titre} · {profil.cible}</p>
@@ -66,6 +65,10 @@ const majeure = profil.version.split('.')[0];
               >{` · ${profil.telephone}`}<br />
               {[profil.lieu, ...profil.mentions].join(' · ')}
             </p>
+          </div>
+          <div class="bloc__marge version">
+            <span class="version__num">v{majeure}</span>
+            <span>{moisAnnee(profil.majLe)}</span>
           </div>
         </header>
 
@@ -77,7 +80,7 @@ const majeure = profil.version.split('.')[0];
         {
           [
             { titre: 'Expérience', lignes: experiences },
-            { titre: 'Freelance', lignes: missions },
+            { titre: 'Expérience freelance', lignes: missions },
           ].map((g) => (
             <section class="groupe">
               <h2 class="bloc">
@@ -85,7 +88,7 @@ const majeure = profil.version.split('.')[0];
               </h2>
               {g.lignes.map((e) => (
                 <div class="bloc">
-                  <span class="bloc__marge periode">{e.periode}</span>
+                  <span class="bloc__marge periode">{periodeCv(e.periode)}</span>
                   <div class="bloc__corps">
                     <h3>
                       {typo(e.titre)} · {typo(e.structure)}
@@ -105,7 +108,7 @@ const majeure = profil.version.split('.')[0];
           {
             projets.map((p) => (
               <div class="bloc">
-                <span class="bloc__marge periode">{p.periodeCv ?? p.periode}</span>
+                <span class="bloc__marge periode">{periodeCv(p.periodeCv ?? p.periode)}</span>
                 <div class="bloc__corps projet">
                   <h3>{typo(p.titreCv ?? p.titre)}</h3>
                   <p class="texte">{typo(p.texteCv!)}</p>
@@ -123,7 +126,7 @@ const majeure = profil.version.split('.')[0];
           {
             formations.map((f) => (
               <div class="bloc">
-                <span class="bloc__marge periode">{f.periode}</span>
+                <span class="bloc__marge periode">{periodeCv(f.periode)}</span>
                 <p class="bloc__corps">
                   <strong>{typo(f.titre)}</strong> · {typo(f.structure)}
                 </p>
@@ -133,12 +136,19 @@ const majeure = profil.version.split('.')[0];
         </section>
 
         <section class="bloc">
-          <h2 class="bloc__marge">Outils</h2>
+          <h2 class="bloc__marge">Compétences</h2>
           <p class="bloc__corps texte">{profil.outils.join(', ')}</p>
         </section>
       </div>
 
-      <p class="feuille__pied">v{profil.version}</p>
+      <p class="feuille__pied bloc">
+        <span>v{profil.version}</span>
+        <span class="bloc__corps"
+          >{expliquerVersion(profil.version)} · <a href={`https://www.${profil.site}/changelog`}
+            >{profil.site}/changelog</a
+          ></span
+        >
+      </p>
     </main>
   </body>
 </html>
@@ -237,7 +247,10 @@ const majeure = profil.version.split('.')[0];
     color: var(--encre-2);
   }
 
+  /* Le nom vient d'abord dans le texte du PDF ; la version reste dans la marge. */
   .version {
+    grid-column: 1;
+    grid-row: 1;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -251,6 +264,8 @@ const majeure = profil.version.split('.')[0];
   }
 
   .identite {
+    grid-column: 2;
+    grid-row: 1;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -298,25 +313,50 @@ const majeure = profil.version.split('.')[0];
     font-weight: 600;
   }
 
+  /* Pas de position: relative ici : le titre et le texte du projet seraient
+     peints, donc extraits du PDF, après le reste de la page. La note se pose
+     dans la même cellule que le titre, calée en haut à droite. */
   .projet {
-    position: relative;
+    display: grid;
   }
 
+  .projet > * {
+    grid-column: 1;
+  }
+
+  .projet h3,
   .projet__note {
-    position: absolute;
-    right: -8px;
-    top: -22px;
+    grid-row: 1;
+  }
+
+  .projet .texte {
+    grid-row: 2;
+  }
+
+  /* Hauteur nulle : la note ne pousse jamais le texte, même à l'impression. */
+  .projet__note {
+    justify-self: end;
+    align-self: start;
+    height: 0;
     font-size: 26px;
-    transform: rotate(-5deg);
+    line-height: 1;
+    white-space: nowrap;
+    transform: translate(8px, -22px) rotate(-5deg);
   }
 
   .feuille__pied {
     position: absolute;
     left: 60px;
+    right: 60px;
     bottom: 26px;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 11px;
     color: var(--gris);
+  }
+
+  .feuille__pied a {
+    color: inherit;
+    text-decoration: none;
   }
 
   /* Écran étroit : la feuille rétrécit mais garde ses proportions. */
