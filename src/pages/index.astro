@@ -201,11 +201,16 @@ const carnetPublie = carnet.some((n) => !n.data.brouillon);
                   <span>{typo(c)}</span>
                 ))}
               </div>
-              {vedette.lien && (
-                <a class="lien-fort" href={vedette.lien.href} rel={estExterne(vedette.lien.href) ? 'noopener' : undefined}>
-                  {typo(vedette.lien.texte)}
-                </a>
-              )}
+              <div class="vedette__liens">
+                {[vedette.etude, vedette.lien].map(
+                  (l) =>
+                    l && (
+                      <a class="lien-fort" href={l.href} rel={estExterne(l.href) ? 'noopener' : undefined}>
+                        {typo(l.texte)}
+                      </a>
+                    ),
+                )}
+              </div>
             </div>
             <div class="vedette__visuel">
               <VitrineSipa captures={vedette.captures} annotation={vedette.annotation} />
@@ -468,6 +473,12 @@ const carnetPublie = carnet.some((n) => !n.data.brouillon);
     gap: 6px 20px;
     font-family: var(--mono);
     font-size: 13px;
+  }
+
+  .vedette__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
   }
 
   .vedette__visuel {

@@ -110,6 +110,7 @@ const projets = defineCollection({
     noteCv: z.string().optional(),
     chiffres: z.array(z.string()).default([]),
     lien: lien.optional(),
+    etude: lien.optional(), // l'étude de cas, sur ce site
     accueil: z.enum(['vedette', 'liste', 'non']).default('liste'),
     captures: z
       .array(z.object({ fichier: z.string(), alt: z.string() }))
@@ -170,4 +171,25 @@ const apropos = defineCollection({
   }),
 });
 
-export const collections = { profil, accueil, changelog, parcours, projets, carnet, apropos };
+const etudes = defineCollection({
+  loader: file('src/content/etudes.yaml'),
+  schema: z.object({
+    titre: z.string(),
+    chapo: z.string(),
+    marge: z.string(),
+    faits: z.array(z.object({ nom: z.string(), valeur: z.string() })),
+    depart: section.extend({ textes: z.array(z.string()) }),
+    histoires: z.array(
+      section.extend({
+        id: z.string(),
+        croquis: z.enum(['pic', 'vide', 'serveur']),
+        constat: z.string(),
+        decision: z.string(),
+        resultat: z.string(),
+      }),
+    ),
+    lecon: section.extend({ texte: z.string(), liens: z.array(lien) }),
+  }),
+});
+
+export const collections = { profil, accueil, changelog, parcours, projets, carnet, apropos, etudes };

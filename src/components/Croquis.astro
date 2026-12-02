@@ -1,0 +1,116 @@
+---
+// Les croquis au stylo des études de cas : des allures, sans échelle ni chiffre.
+// L'écriture à la main n'a pas de lettres accentuées : choisir des mots qui s'en passent.
+interface Props {
+  forme: 'pic' | 'vide' | 'serveur';
+}
+const { forme } = Astro.props;
+
+const descriptions = {
+  pic: 'Croquis sans échelle : les inscriptions, plates, montent d’un coup pendant la campagne puis retombent en trois semaines.',
+  vide: 'Croquis : en haut, des joueurs dispersés dans la soirée, chacun à son heure ; en bas, les mêmes joueurs réunis au même moment, au rendez-vous.',
+  serveur: 'Croquis : avant, deux téléphones écrivent chacun dans Firestore ; après, ils passent par un serveur qui arbitre et qui range les données dans Postgres.',
+};
+
+const eparpilles = [34, 92, 128, 196, 246, 304, 352];
+const reunis = [
+  [166, 216],
+  [185, 218],
+  [204, 217],
+  [223, 216],
+  [176, 199],
+  [195, 200],
+  [214, 199],
+];
+---
+
+<svg class="croquis" viewBox="0 0 400 260" role="img" aria-label={descriptions[forme]}>
+  {
+    forme === 'pic' && (
+      <g>
+        <path class="axe" d="M18 218 C120 221 260 216 386 219" />
+        <path d="M22 206 C60 203 96 207 128 204 C140 203 146 196 150 160 C154 110 158 62 166 44 C173 60 178 112 190 146 C202 176 220 192 252 199 C292 205 336 202 380 204" />
+        <text x="186" y="50">la campagne</text>
+        <path class="fin" d="M160 232 L160 240 C190 243 222 238 254 240 L254 232" />
+        <text x="207" y="260" text-anchor="middle">trois semaines</text>
+        <text x="290" y="186">et puis ?</text>
+      </g>
+    )
+  }
+  {
+    forme === 'vide' && (
+      <g>
+        <text x="16" y="34">chacun son heure</text>
+        <path class="axe" d="M18 88 C130 91 270 86 386 89" />
+        {eparpilles.map((x, i) => (
+          <circle cx={x} cy={72 + (i % 3) * 3} r="7" />
+        ))}
+        <text x="16" y="160">au rendez-vous</text>
+        <path class="axe" d="M18 232 C130 235 270 230 386 233" />
+        {reunis.map(([x, y]) => (
+          <circle class="plein" cx={x} cy={y} r="7" />
+        ))}
+        <path d="M146 214 C142 188 166 182 194 181 C226 181 246 192 244 212 C241 234 212 239 192 238 C166 237 144 230 146 210 C147 200 154 193 164 188" />
+      </g>
+    )
+  }
+  {
+    forme === 'serveur' && (
+      <g>
+        <text x="16" y="34">avant</text>
+        <rect x="16" y="66" width="30" height="50" rx="6" />
+        <rect x="16" y="150" width="30" height="50" rx="6" />
+        <path d="M54 92 C70 96 82 104 92 114 M82 113 L93 115 L92 104" />
+        <path d="M54 174 C70 170 82 162 92 152 M82 153 L93 151 L92 162" />
+        <text x="72" y="141">Firestore</text>
+        <path class="fin" d="M172 40 C174 100 170 170 173 244" />
+        <text x="196" y="34">maintenant</text>
+        <rect x="196" y="66" width="30" height="50" rx="6" />
+        <rect x="196" y="150" width="30" height="50" rx="6" />
+        <path d="M234 92 C248 97 260 106 270 116 M260 115 L271 117 L270 106" />
+        <path d="M234 174 C248 169 260 160 270 150 M260 151 L271 149 L270 160" />
+        <rect class="plein" x="280" y="106" width="84" height="54" rx="6" />
+        <text x="322" y="140" text-anchor="middle">serveur</text>
+        <text x="322" y="92" text-anchor="middle">il arbitre</text>
+        <path d="M322 168 C323 184 321 198 322 208 M315 200 L322 210 L329 200" />
+        <text x="322" y="236" text-anchor="middle">Postgres</text>
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .croquis {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    overflow: visible;
+  }
+
+  path,
+  circle,
+  rect {
+    fill: none;
+    stroke: var(--stylo);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .axe,
+  .fin {
+    stroke: var(--gris);
+    stroke-width: 1.4;
+  }
+
+  .plein {
+    fill: #dfe3fb;
+  }
+
+
+  text {
+    font-family: var(--main);
+    font-size: 25px;
+    fill: var(--stylo);
+  }
+</style>

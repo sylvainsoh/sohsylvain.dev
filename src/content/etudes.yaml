@@ -1,0 +1,85 @@
+# Études de cas. Chaque histoire : un constat, une décision, un résultat, un croquis au stylo.
+# Seul chiffre d'audience public, à la demande de Sylvain : le nombre de parties jouées.
+# croquis : pic | vide | serveur (src/components/Croquis.astro).
+sipa:
+  titre: "SIPA : trouver quelqu'un en face"
+  chapo: >-
+    SIPA met en ligne le Sipa, un jeu de cartes d'Afrique de l'Ouest qui se joue à deux. Je le mène
+    seul, de l'idée au support. Voici trois problèmes que j'ai rencontrés et ce que j'ai décidé.
+  marge: Étude de cas
+  faits:
+    - nom: Mon rôle
+      valeur: Produit, design, code, serveur, support
+    - nom: Sorties
+      valeur: Android en septembre 2025, iOS en octobre 2025, web en novembre 2026
+    - nom: Parties jouées
+      valeur: Plus de 100 000
+    - nom: Outils
+      valeur: Flutter, Dart, Postgres, Redis
+  depart:
+    marge: Le départ
+    titre: Rejouer avec mes proches
+    textes:
+      - >-
+        Le Sipa est le jeu de cartes de mon enfance. Je voulais y rejouer, à distance, avec mes
+        proches restés au Togo.
+      - >-
+        Il se joue avec 28 cartes, en cinq levées, et seule la dernière compte. La gagner avec un 7
+        rapporte double : tout l'art est de le garder pour la fin.
+      - >-
+        Seul, mais outillé : Claude m'aide à coder plus vite, les choix et la qualité restent les miens.
+  histoires:
+    - id: pic
+      marge: Déc. 2025
+      titre: Le pic qui retombe
+      croquis: pic
+      constat: >-
+        En décembre 2025, j'ai payé un créateur de contenu togolais pour faire connaître le jeu. Les
+        inscriptions ont bondi en quelques jours.
+      decision: >-
+        J'ai comparé ces joueurs aux autres, un an plus tard, plutôt que de m'arrêter au nombre
+        d'inscrits. Je ne relance pas de campagne tant que les nouveaux n'ont pas de raison de revenir.
+      resultat: >-
+        Trois semaines après la campagne, tout était retombé. Un an plus tard, il en reste à peu près
+        la même part que chez les joueurs venus d'eux-mêmes : la campagne a fait venir du monde, sans
+        changer ce qui le fait rester.
+    - id: vide
+      marge: Nov. 2026
+      titre: Le vide à table
+      croquis: vide
+      constat: >-
+        Beaucoup de recherches d'adversaire étaient annulées. Il y avait des joueurs, mais pas au même
+        moment.
+      decision: >-
+        Donner rendez-vous : des tournois à heure fixe chaque semaine, un rappel à l'heure où il y
+        avait le plus de monde la veille, un bouton pour prévenir ses amis, et une partie contre
+        Wiyao en attendant.
+      resultat: >-
+        Les grands tournois du vendredi au dimanche se remplissent. Certains soirs de semaine restent
+        vides, et c'est le prochain chantier.
+    - id: serveur
+      marge: 17 nov. 2026
+      titre: Quitter Firestore
+      croquis: serveur
+      constat: >-
+        Les parties en ligne tournaient sur les téléphones, qui écrivaient directement dans Firestore.
+        La main de l'adversaire passait par celui du joueur, et le quota gratuit arrivait à sa limite.
+      decision: >-
+        Un serveur Dart tient maintenant la table : il distribue, vérifie chaque carte et garde le
+        chrono, avec le même moteur de règles que l'app. Les données sont ensuite passées dans
+        Postgres, domaine par domaine : copier, vérifier chaque document, ne basculer que si tout est
+        identique, pouvoir revenir en arrière.
+      resultat: >-
+        Le jeu a basculé en quelques secondes, à un moment où personne ne jouait. Le prix à payer : une
+        mise à jour obligatoire pour tous les joueurs.
+  lecon:
+    marge: À refaire
+    titre: Réunir avant de recruter
+    texte: >-
+      Si je relançais SIPA demain, j'installerais d'abord des rendez-vous où l'on trouve quelqu'un en
+      face. La publicité viendrait après. Un jeu à deux ne vaut que si l'autre est là.
+    liens:
+      - texte: Découvrir SIPA
+        href: https://sipa.shadgramers.com
+      - texte: Jouer dans le navigateur
+        href: https://jouer.sipa.shadgramers.com
