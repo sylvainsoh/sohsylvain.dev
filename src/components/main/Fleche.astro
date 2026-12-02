@@ -1,7 +1,7 @@
 ---
 // Flèches tracées à la main. Chaque forme garde les proportions de la maquette.
 interface Props {
-  forme: 'vers-photo' | 'chute' | 'retour';
+  forme: 'vers-photo' | 'chute' | 'retour' | 'remonter';
   class?: string;
 }
 
@@ -12,6 +12,8 @@ const formes = {
   chute: { l: 40, h: 84, corps: 'M38 4 C18 8 6 29 6 78', tete: 'M0 68 L6 80 L13 69' },
   // « on en parle ? » qui pointe vers les liens à gauche
   retour: { l: 54, h: 24, corps: 'M52 14 C36 6 20 8 4 14', tete: 'M12 6 L3 14 L13 21' },
+  // le bouton qui remonte en haut de page
+  remonter: { l: 18, h: 24, corps: 'M10 23 C8 16 8 9 9.5 2', tete: 'M2 9 L9.5 2 L16 10' },
 } as const;
 
 const { forme, class: classe } = Astro.props;

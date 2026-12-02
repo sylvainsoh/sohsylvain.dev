@@ -7,6 +7,7 @@ import '../styles/global.css';
 import { getEntry } from 'astro:content';
 import EnTete from '../components/EnTete.astro';
 import Ligne from '../components/Ligne.astro';
+import RetourHaut from '../components/RetourHaut.astro';
 import { dateLongue } from '../lib/texte';
 
 interface Props {
@@ -79,6 +80,7 @@ const personne = {
         <span>Fait à la main, avec Astro et Vue</span>
       </div>
     </Ligne>
+    <RetourHaut />
   </body>
 </html>
 
@@ -104,6 +106,13 @@ const personne = {
     gap: 8px 28px;
     font-size: 15px;
     color: var(--gris);
+  }
+
+  /* Place pour le bouton « remonter », qui flotte en bas à droite. */
+  @media (max-width: 760px) {
+    .pied__liens {
+      padding-bottom: 56px;
+    }
   }
 
   .pied__liens :global(a) {

@@ -1,0 +1,63 @@
+---
+// L'ascenseur : un bouton pour remonter, visible dès qu'on a descendu un écran.
+import Fleche from './main/Fleche.astro';
+---
+
+<a class="ascenseur" href="#top" aria-label="Remonter en haut de la page" title="Remonter">
+  <Fleche forme="remonter" />
+</a>
+
+<script>
+  const bouton = document.querySelector<HTMLElement>('.ascenseur');
+  const regler = () => bouton?.classList.toggle('ascenseur--visible', window.scrollY > window.innerHeight);
+  window.addEventListener('scroll', regler, { passive: true });
+  window.addEventListener('resize', regler);
+  regler();
+</script>
+
+<style>
+  .ascenseur {
+    position: fixed;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 10; /* sous l'en-tête et le menu mobile */
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--filet);
+    border-radius: 50%;
+    background: var(--papier);
+    box-shadow: 0 10px 24px -12px rgb(22 22 26 / 0.45);
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .ascenseur--visible {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .ascenseur:hover {
+    border-color: var(--stylo);
+  }
+
+  .ascenseur:focus-visible {
+    border-radius: 50%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ascenseur {
+      transition:
+        opacity 0.2s,
+        visibility 0.2s,
+        border-color 0.2s;
+    }
+  }
+
+  @media print {
+    .ascenseur {
+      display: none;
+    }
+  }
+</style>
