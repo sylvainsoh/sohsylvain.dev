@@ -16,6 +16,7 @@ const liens = [
   { href: '/#parcours', label: 'Parcours' },
   { href: '/#projets', label: 'Projets' },
   ...(carnetPublie ? [{ href: '/#carnet', label: 'Carnet' }] : []),
+  { href: '/a-propos', label: 'À propos' },
   { href: '/cv', label: 'CV' },
 ].map((l) => ({ ...l, actif: l.href === chemin }));
 ---

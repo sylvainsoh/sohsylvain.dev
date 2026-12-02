@@ -129,4 +129,45 @@ const carnet = defineCollection({
   }),
 });
 
-export const collections = { profil, accueil, changelog, parcours, projets, carnet };
+const section = z.object({ marge: z.string(), titre: z.string() });
+
+const apropos = defineCollection({
+  loader: file('src/content/apropos.yaml'),
+  schema: z.object({
+    titre: z.string(),
+    chapo: z.string(),
+    moi: section.extend({ textes: z.array(z.string()), goutsTitre: z.string(), gouts: z.array(z.string()) }),
+    voyages: section.extend({
+      texte: z.string(),
+      note: z.string().optional(),
+      pays: z.array(
+        z.object({
+          code: z.string(), // code ISO numérique, celui de world-atlas
+          nom: z.string(),
+          detail: z.string().optional(),
+          lon: z.number(),
+          lat: z.number(),
+          gauche: z.boolean().default(false), // nom à gauche du point
+        }),
+      ),
+    }),
+    setup: section.extend({
+      texte: z.string(),
+      alt: z.string(),
+      objets: z.array(
+        z.object({
+          nom: z.string(),
+          detail: z.string().optional(),
+          x: z.number(),
+          y: z.number(),
+          rx: z.number(),
+          ry: z.number(),
+          px: z.number(),
+          py: z.number(),
+        }),
+      ),
+    }),
+  }),
+});
+
+export const collections = { profil, accueil, changelog, parcours, projets, carnet, apropos };

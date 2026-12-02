@@ -1,0 +1,123 @@
+---
+import { getEntry } from 'astro:content';
+
+import Base from '../layouts/Base.astro';
+import Ligne from '../components/Ligne.astro';
+import Setup from '../components/Setup.astro';
+import Globe from '../components/vue/Globe.vue';
+import { typo } from '../lib/texte';
+
+const profil = (await getEntry('profil', 'sylvain'))!.data;
+const page = (await getEntry('apropos', 'sylvain'))!.data;
+---
+
+<Base titre={`${page.titre}, ${profil.nom}`} description={typo(page.chapo)}>
+  <Ligne haut class="intro">
+    <Fragment slot="marge">{page.moi.marge}</Fragment>
+    <div class="pile">
+      <h1 class="titre">{typo(page.titre)}</h1>
+      <p class="chapo">{typo(page.chapo)}</p>
+      <div class="moi">
+        <div class="moi__texte">
+          <h2 class="h2">{typo(page.moi.titre)}</h2>
+          {page.moi.textes.map((t) => <p>{typo(t)}</p>)}
+        </div>
+        <div class="moi__gouts">
+          <h3>{typo(page.moi.goutsTitre)}</h3>
+          <ul role="list">{page.moi.gouts.map((g) => <li>{typo(g)}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </Ligne>
+
+  <Ligne id="voyages" aria-labelledby="titre-voyages">
+    <Fragment slot="marge">{page.voyages.marge}</Fragment>
+    <div class="pile">
+      <div class="entete-section">
+        <h2 id="titre-voyages" class="h2">{typo(page.voyages.titre)}</h2>
+        {page.voyages.note && <span class="note main">{typo(page.voyages.note)}</span>}
+      </div>
+      <p>{typo(page.voyages.texte)}</p>
+      <Globe client:visible pays={page.voyages.pays} />
+    </div>
+  </Ligne>
+
+  <Ligne id="setup" fin="grand" aria-labelledby="titre-setup">
+    <Fragment slot="marge">{page.setup.marge}</Fragment>
+    <div class="pile">
+      <h2 id="titre-setup" class="h2">{typo(page.setup.titre)}</h2>
+      <p>{typo(page.setup.texte)}</p>
+      <Setup alt={page.setup.alt} objets={page.setup.objets} />
+    </div>
+  </Ligne>
+</Base>
+
+<style>
+  .pile {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .titre {
+    font-size: clamp(2.125rem, 1.2rem + 3.2vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.034em;
+  }
+
+  .pile > .chapo,
+  .pile > p {
+    max-width: 640px;
+  }
+
+  .moi {
+    display: grid;
+    grid-template-columns: minmax(0, 640px) minmax(180px, 1fr);
+    gap: 32px 48px;
+    margin-top: 28px;
+  }
+
+  .moi__texte {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .moi__gouts h3 {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--gris);
+  }
+
+  .moi__gouts ul {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--filet);
+  }
+
+  .moi__gouts li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--filet);
+    font-weight: 500;
+  }
+
+  .entete-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 24px;
+  }
+
+  .note {
+    font-size: 30px;
+    transform: rotate(-3deg);
+  }
+
+  @media (max-width: 860px) {
+    .moi {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,247 @@
+---
+// La photo du bureau annotée : une pastille par objet, un rond au stylo sur celui qu'on désigne.
+import { Image } from 'astro:assets';
+import bureau from '../assets/setup/bureau.jpg';
+import { typo } from '../lib/texte';
+
+interface Objet {
+  nom: string;
+  detail?: string;
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+  px: number;
+  py: number;
+}
+interface Props {
+  alt: string;
+  objets: Objet[];
+}
+const { alt, objets } = Astro.props;
+
+// Une ellipse tracée d'un geste, qui dépasse un peu à la fermeture.
+const rond = ({ x, y, rx, ry }: Objet) => {
+  const n = (v: number) => Math.round(v);
+  return `M${n(x - rx * 0.3)} ${n(y - ry * 0.98)} C${n(x + rx * 0.75)} ${n(y - ry * 1.15)} ${n(x + rx * 1.15)} ${n(y - ry * 0.3)} ${n(x + rx)} ${n(y + ry * 0.2)} C${n(x + rx * 0.85)} ${n(y + ry * 1.1)} ${n(x - rx * 0.55)} ${n(y + ry * 1.15)} ${n(x - rx * 0.9)} ${n(y + ry * 0.45)} C${n(x - rx * 1.2)} ${n(y - ry * 0.25)} ${n(x - rx * 0.7)} ${n(y - ry * 1.05)} ${n(x + rx * 0.15)} ${n(y - ry * 1.06)}`;
+};
+---
+
+<div class="setup">
+  <div class="setup__photo">
+    <Image src={bureau} alt={typo(alt)} widths={[480, 760, 1100, 1500]} sizes="(max-width: 1023px) 92vw, 640px" quality={75} />
+    <svg class="setup__calque" viewBox="0 0 1500 1620" aria-hidden="true" focusable="false">
+      {
+        objets.map((o, i) => (
+          <g class="setup__repere" data-objet={i}>
+            <path class="setup__dessous" d={rond(o)} />
+            <path class="setup__rond" d={rond(o)} />
+          </g>
+        ))
+      }
+      {
+        objets.map((o, i) => (
+          <g class="setup__pastille" data-objet={i}>
+            <circle cx={o.px} cy={o.py} />
+            <text x={o.px} y={o.py} dy="0.35em">
+              {i + 1}
+            </text>
+          </g>
+        ))
+      }
+    </svg>
+  </div>
+
+  <ol class="setup__liste" role="list">
+    {
+      objets.map((o, i) => (
+        <li>
+          <button type="button" data-objet={i} aria-pressed="false">
+            <span class="setup__num">{i + 1}</span>
+            <span class="setup__nom">{typo(o.nom)}</span>
+            {o.detail && <span class="setup__detail">{typo(o.detail)}</span>}
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.setup').forEach((setup) => {
+    let fixe: string | null = null;
+    const montrer = (n: string | null) => {
+      setup.querySelectorAll<HTMLElement | SVGElement>('[data-objet]').forEach((e) => {
+        e.classList.toggle('est-vu', e.dataset.objet === n);
+      });
+      setup.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.objet === fixe)));
+    };
+    const objet = (e: Event) => (e.target as Element).closest<HTMLElement>('[data-objet]')?.dataset.objet ?? null;
+
+    setup.addEventListener('pointerover', (e) => e.pointerType === 'mouse' && montrer(objet(e) ?? fixe));
+    setup.addEventListener('pointerleave', () => montrer(fixe));
+    setup.addEventListener('focusin', (e) => montrer(objet(e) ?? fixe));
+    setup.addEventListener('focusout', () => montrer(fixe));
+    setup.addEventListener('click', (e) => {
+      const n = objet(e);
+      if (n === null) return;
+      fixe = fixe === n ? null : n;
+      montrer(fixe);
+    });
+  });
+</script>
+
+<style>
+  .setup {
+    display: grid;
+    grid-template-columns: minmax(0, 640px) minmax(220px, 1fr);
+    gap: 32px 48px;
+    align-items: start;
+  }
+
+  .setup__photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow:
+      0 1px 2px rgb(22 22 26 / 0.08),
+      0 22px 44px -20px rgb(22 22 26 / 0.5);
+  }
+
+  .setup__photo :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .setup__calque {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .setup__repere {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .setup__repere.est-vu {
+    opacity: 1;
+  }
+
+  .setup__repere path {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .setup__dessous {
+    stroke: var(--papier);
+    stroke-width: 18;
+  }
+
+  .setup__rond {
+    stroke: var(--stylo);
+    stroke-width: 9;
+  }
+
+  .setup__pastille {
+    cursor: pointer;
+  }
+
+  .setup__pastille circle {
+    r: 34px;
+    fill: var(--papier);
+    stroke: var(--stylo);
+    stroke-width: 5;
+  }
+
+  .setup__pastille text {
+    font-family: var(--mono);
+    font-size: 36px;
+    text-anchor: middle;
+    fill: var(--stylo);
+  }
+
+  .setup__pastille.est-vu circle {
+    fill: var(--stylo);
+  }
+
+  .setup__pastille.est-vu text {
+    fill: var(--papier);
+  }
+
+  .setup__liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--filet);
+  }
+
+  .setup__liste button {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 0;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: baseline;
+    border: 0;
+    border-bottom: 1px solid var(--filet);
+    background: none;
+    font: inherit;
+    text-align: left;
+    color: var(--encre);
+    cursor: pointer;
+  }
+
+  .setup__liste button.est-vu {
+    color: var(--stylo);
+  }
+
+  .setup__num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--stylo);
+  }
+
+  .setup__nom {
+    font-weight: 500;
+  }
+
+  .setup__detail {
+    grid-column: 2;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--gris);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .setup__repere {
+      transition: opacity 0.2s;
+    }
+  }
+
+  @media (max-width: 1099px) {
+    .setup {
+      grid-template-columns: minmax(0, 640px);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .setup__pastille circle {
+      r: 54px;
+      stroke-width: 7;
+    }
+
+    .setup__pastille text {
+      font-size: 58px;
+    }
+
+    .setup__rond {
+      stroke-width: 14;
+    }
+
+    .setup__dessous {
+      stroke-width: 26;
+    }
+  }
+</style>
