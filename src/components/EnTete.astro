@@ -1,5 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import BadgeVersion from './vue/BadgeVersion.vue';
 import MenuMobile from './vue/MenuMobile.vue';
 import { expliquerVersion } from '../lib/texte';
@@ -7,12 +7,15 @@ import { expliquerVersion } from '../lib/texte';
 const profil = (await getEntry('profil', 'sylvain'))!.data;
 const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
 
+// Le Carnet n'apparaît qu'à partir de la première note publiée.
+const carnetPublie = (await getCollection('carnet', ({ data }) => !data.brouillon)).length > 0;
+
 const liens = [
   { href: '/', label: 'Maintenant' },
   { href: '/changelog', label: 'Changelog' },
   { href: '/#parcours', label: 'Parcours' },
   { href: '/#projets', label: 'Projets' },
-  { href: '/#carnet', label: 'Carnet' },
+  ...(carnetPublie ? [{ href: '/#carnet', label: 'Carnet' }] : []),
   { href: '/cv', label: 'CV' },
 ].map((l) => ({ ...l, actif: l.href === chemin }));
 ---

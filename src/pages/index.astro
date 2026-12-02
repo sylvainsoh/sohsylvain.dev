@@ -35,6 +35,7 @@ const vedette = projets.find((p) => p.accueil === 'vedette');
 const liste = projets.filter((p) => p.accueil === 'liste');
 
 const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.data.ordre);
+const carnetPublie = carnet.some((n) => !n.data.brouillon);
 ---
 
 <Base>
@@ -234,32 +235,36 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
     </div>
   </Ligne>
 
-  <!-- Carnet -->
-  <Ligne id="carnet" aria-labelledby="titre-carnet">
-    <Fragment slot="marge">{page.carnet.marge}</Fragment>
-    <div class="pile">
-      <h2 id="titre-carnet" class="h2">{typo(page.carnet.titre)}</h2>
-      <ul class="filets carnet" role="list">
-        {
-          carnet.map((n) =>
-            n.data.brouillon ? (
-              <li class="note">
-                <span class="note__etat mono">brouillon</span>
-                <span class="note__titre">{typo(n.data.titre)}</span>
-              </li>
-            ) : (
-              <li>
-                <a class="note" href={`/carnet/${n.id}`}>
-                  <span class="note__etat mono">{n.data.date ? dateCourte(n.data.date) : 'note'}</span>
-                  <span class="note__titre">{typo(n.data.titre)}</span>
-                </a>
-              </li>
-            ),
-          )
-        }
-      </ul>
-    </div>
-  </Ligne>
+  <!-- Carnet : affiché à partir de la première note publiée -->
+  {
+    carnetPublie && (
+      <Ligne id="carnet" aria-labelledby="titre-carnet">
+        <Fragment slot="marge">{page.carnet.marge}</Fragment>
+        <div class="pile">
+          <h2 id="titre-carnet" class="h2">{typo(page.carnet.titre)}</h2>
+          <ul class="filets carnet" role="list">
+            {
+              carnet.map((n) =>
+                n.data.brouillon ? (
+                  <li class="note">
+                    <span class="note__etat mono">brouillon</span>
+                    <span class="note__titre">{typo(n.data.titre)}</span>
+                  </li>
+                ) : (
+                  <li>
+                    <a class="note" href={`/carnet/${n.id}`}>
+                      <span class="note__etat mono">{n.data.date ? dateCourte(n.data.date) : 'note'}</span>
+                      <span class="note__titre">{typo(n.data.titre)}</span>
+                    </a>
+                  </li>
+                ),
+              )
+            }
+          </ul>
+        </div>
+      </Ligne>
+    )
+  }
 
   <!-- Prochaine version -->
   <Ligne id="roadmap" fin="grand" aria-labelledby="titre-roadmap" class="roadmap">
