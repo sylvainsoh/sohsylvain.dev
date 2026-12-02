@@ -33,7 +33,7 @@ try {
   // attend que le serveur réponde
   for (let i = 0; ; i++) {
     try {
-      const r = await fetch(`http://localhost:${PORT}/cv/`);
+      const r = await fetch(`http://localhost:${PORT}/cv`);
       if (r.ok) break;
     } catch {}
     if (i > 50) throw new Error('Le serveur de prévisualisation ne répond pas.');
@@ -48,7 +48,7 @@ try {
     '--run-all-compositor-stages-before-draw',
     '--virtual-time-budget=4000',
     `--print-to-pdf=${SORTIE}`,
-    `http://localhost:${PORT}/cv/`,
+    `http://localhost:${PORT}/cv`,
   ], { stdio: 'ignore' });
 
   copyFileSync(SORTIE, 'dist/sylvain-soh-cv.pdf');
