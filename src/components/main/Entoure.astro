@@ -1,0 +1,41 @@
+---
+// Cercle au stylo autour d'un mot, comme une correction en marge.
+---
+
+<span class="entoure"
+  ><slot /><svg
+    class="trace trace--vue"
+    viewBox="0 0 96 70"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+    ><path
+      d="M14 40 C10 22 30 9 52 8 C76 7 92 20 90 36 C88 52 70 62 48 62 C26 62 10 52 12 36 C13 28 20 20 30 15"
+      vector-effect="non-scaling-stroke"></path></svg
+  ></span
+>
+
+<style>
+  .entoure {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  svg {
+    position: absolute;
+    left: -0.5em;
+    top: -0.6em;
+    width: calc(100% + 1em);
+    height: calc(100% + 1.2em);
+    max-width: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--stylo);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+</style>

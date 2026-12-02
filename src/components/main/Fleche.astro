@@ -1,0 +1,45 @@
+---
+// Flèches tracées à la main. Chaque forme garde les proportions de la maquette.
+interface Props {
+  forme: 'vers-photo' | 'chute' | 'retour';
+  class?: string;
+}
+
+const formes = {
+  // de la légende « moi, en vrai » vers la photo (bas droite)
+  'vers-photo': { l: 60, h: 46, corps: 'M4 6 C26 6 46 16 54 40', tete: 'M44 32 L54 42 L58 28' },
+  // de l'annotation vers la capture, en descendant
+  chute: { l: 40, h: 84, corps: 'M38 4 C18 8 6 29 6 78', tete: 'M0 68 L6 80 L13 69' },
+  // « on en parle ? » qui pointe vers les liens à gauche
+  retour: { l: 54, h: 24, corps: 'M52 14 C36 6 20 8 4 14', tete: 'M12 6 L3 14 L13 21' },
+} as const;
+
+const { forme, class: classe } = Astro.props;
+const f = formes[forme];
+---
+
+<svg
+  class:list={['fleche', classe]}
+  width={f.l}
+  height={f.h}
+  viewBox={`0 0 ${f.l} ${f.h}`}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={f.corps}></path>
+  <path d={f.tete} stroke-linejoin="round"></path>
+</svg>
+
+<style>
+  .fleche {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--stylo);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+</style>

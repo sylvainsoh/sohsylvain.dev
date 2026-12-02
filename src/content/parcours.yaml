@@ -1,0 +1,54 @@
+# Expériences et formations, dans l'ordre du CV (le plus récent d'abord).
+- id: cegid-lead
+  type: experience
+  periode: 2025 → auj.
+  titre: Lead Developer, Team Engage
+  structure: Cegid Talent Acquisition
+  texte: "Tech lead de l'équipe en charge de l'expérience candidat : architecture, leadership technique. Laravel, Vue.js 3, Redis."
+
+- id: cegid-fullstack
+  type: experience
+  periode: 2023 → 2025
+  titre: Développeur full stack
+  structure: Cegid Talent Acquisition
+  texte: Sites carrières sur mesure à plusieurs millions de visites par mois, pour Renault, Decathlon, Lacoste ou Transavia. Performance, montée en charge, qualité de code.
+
+- id: datasolution
+  type: experience
+  periode: 2022 → 2023
+  titre: Développeur Magento 2
+  structure: Datasolution, freelance
+  texte: Modules, API et back-office sur mesure pour des boutiques en ligne.
+
+- id: taleen
+  type: experience
+  periode: 2020 → 2022
+  titre: CTO et développeur full stack
+  structure: Taleen
+  texte: "SaaS pour la grande distribution, du prototype à la V2 : refonte de l'interface, lancement autonome des plateformes clients, console multi-clients en quatre langues. Management de l'équipe de développement."
+
+- id: cnct
+  type: experience
+  periode: "2019"
+  titre: Développeur web
+  structure: CNCT, Lomé
+  texte: "e-CNCT : gestion du stock et des demandes des services généraux, à la place du suivi papier."
+
+- id: sims
+  type: experience
+  periode: "2018"
+  titre: Développeur web
+  structure: SIMS Technologie, Lomé
+  texte: "All Buy Express, vente en ligne et livraison à la demande livrée en trois mois : paiement mobile T-Money, suivi des livreurs en temps réel."
+
+- id: epsi
+  type: formation
+  periode: 2019 → 2021
+  titre: Expert en informatique et SI
+  structure: EPSI Paris · Bac +5
+
+- id: iai
+  type: formation
+  periode: 2015 → 2018
+  titre: Licence en génie logiciel
+  structure: Institut Africain d'Informatique, Lomé · mention très bien

@@ -1,0 +1,26 @@
+{
+  "name": "sohsylvain.dev",
+  "type": "module",
+  "version": "9.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "cv:pdf": "node scripts/cv-pdf.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/vue": "^7.0.3",
+    "@fontsource-variable/host-grotesk": "^5.3.0",
+    "@fontsource/fragment-mono": "^5.3.0",
+    "@fontsource/nanum-pen-script": "^5.3.0",
+    "astro": "^7.3.8",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

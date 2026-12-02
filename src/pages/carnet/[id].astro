@@ -1,0 +1,57 @@
+---
+// Une note du carnet. Les brouillons (brouillon: true) ne sont pas publiés.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Ligne from '../../components/Ligne.astro';
+import { dateCourte, typo } from '../../lib/texte';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('carnet', ({ data }) => !data.brouillon);
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<Base titre={`${note.data.titre}, Sylvain Soh`} description={note.data.resume}>
+  <Ligne as="article" haut fin="grand">
+    <Fragment slot="marge">
+      <span>Carnet</span>
+      {note.data.date && <span>{dateCourte(note.data.date)}</span>}
+    </Fragment>
+    <div class="note">
+      <h1>{typo(note.data.titre)}</h1>
+      {note.data.resume && <p class="chapo">{typo(note.data.resume)}</p>}
+      <div class="note__texte">
+        <Content />
+      </div>
+      <p><a href="/#carnet">← Toutes les notes</a></p>
+    </div>
+  </Ligne>
+</Base>
+
+<style>
+  .note {
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  h1 {
+    font-size: clamp(32px, 1.3rem + 2.6vw, 48px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .note__texte :global(p + p) {
+    margin-top: 1em;
+  }
+
+  .note__texte :global(h2) {
+    margin: 1.6em 0 0.4em;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+  }
+</style>

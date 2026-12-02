@@ -1,0 +1,55 @@
+# Textes de la page d'accueil. Les liens s'écrivent [texte](url).
+accueil:
+  titre: Je lead l'expérience candidat chez Cegid et je travaille sur un jeu de cartes joué
+  titreSouligne: 100 000 fois.
+  noteMain: Et prochainement, sur votre projet ?
+  sousTitre: >-
+    Lead Dev – Candidate Experience. Je lead le code avec une vision produit : comprendre le
+    besoin, trancher, coder, livrer, mesurer, faire évoluer.
+  photo:
+    alt: Portrait de Sylvain Soh
+    legende: moi, en vrai
+
+  notes:
+    marge: Notes de version
+    titre: Dans cette version
+    entrees:
+      - type: ajoute
+        texte: SIPA dépasse les 100 000 parties jouées, sur Android, iOS et le web.
+        note: enfin !
+        lien:
+          texte: Découvrir SIPA
+          href: https://sipa.shadgramers.com
+      - type: ameliore
+        texte: Tech lead de la Team Engage, l'équipe de l'expérience candidat chez Cegid, depuis juillet 2025.
+        lien:
+          texte: Voir v8
+          href: /changelog#v8
+      - type: ajoute
+        texte: Mentor sur les usages de l'IA pour une journée Mini-Entreprise, avec Entreprendre Pour Apprendre.
+        source: Cegid Solidaire
+      - type: prevu
+        texte: "v10 : un rôle de Product Engineer."
+        lien:
+          texte: La roadmap
+          href: "#roadmap"
+
+  travaux:
+    marge: Travaux
+    titre: Ce que j'ai construit
+
+  carnet:
+    marge: Carnet
+    titre: Ce que j'en retiens
+    video: >-
+      Avant le carnet, il y a eu la chaîne : [ShaDGramers sur YouTube](https://www.youtube.com/@shadgramers).
+      Actu tech, smartphones et métier de développeur, en 38 vidéos.
+
+  roadmap:
+    marge: Prochaine version
+    version: v10
+    titre: "La prochaine version : Product Engineer."
+    texte: >-
+      Je cherche une équipe produit où l'ingénieur décide aussi du quoi, pas seulement du
+      comment. Des produits utilisés pour de vrai, et l'IA au service des gens qui s'en servent.
+    note: on en parle ?

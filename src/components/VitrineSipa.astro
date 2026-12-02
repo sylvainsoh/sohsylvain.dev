@@ -1,0 +1,162 @@
+---
+// Trois vrais écrans de l'app, la table de jeu au centre avec Wiyao entouré au stylo.
+import { Image } from 'astro:assets';
+import Fleche from './main/Fleche.astro';
+import { capture } from '../lib/images';
+import { typo } from '../lib/texte';
+
+interface Props {
+  captures: { fichier: string; alt: string }[];
+  annotation?: string;
+}
+
+const { captures, annotation } = Astro.props;
+const [gauche, centre, droite] = captures;
+---
+
+<figure class="vitrine">
+  {
+    gauche && (
+      <div class="vitrine__ecran vitrine__ecran--gauche">
+        <Image src={capture(gauche.fichier)} alt={typo(gauche.alt)} widths={[200, 400]} sizes="(max-width: 760px) 44vw, 200px" />
+      </div>
+    )
+  }
+  {
+    centre && (
+      <div class="vitrine__ecran vitrine__ecran--centre">
+        <Image src={capture(centre.fichier)} alt={typo(centre.alt)} widths={[200, 400]} sizes="(max-width: 760px) 44vw, 200px" />
+        <svg class="vitrine__cercle trace trace--vue" viewBox="0 0 96 70" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M14 40 C10 22 30 9 52 8 C76 7 92 20 90 36 C88 52 70 62 48 62 C26 62 10 52 12 36 C13 28 20 20 30 15"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+      </div>
+    )
+  }
+  {
+    droite && (
+      <div class="vitrine__ecran vitrine__ecran--droite">
+        <Image src={capture(droite.fichier)} alt={typo(droite.alt)} widths={[200, 400]} sizes="200px" />
+      </div>
+    )
+  }
+  {
+    annotation && (
+      <figcaption class="vitrine__legende">
+        <Fleche forme="chute" class="vitrine__fleche" />
+        <span>{typo(annotation)}</span>
+        <Fleche forme="vers-photo" class="vitrine__fleche-mobile" />
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .vitrine {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px;
+    padding-top: 64px;
+  }
+
+  .vitrine__ecran {
+    flex: 0 0 30%;
+    position: relative;
+  }
+
+  .vitrine__ecran :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 1px 0 var(--filet);
+  }
+
+  .vitrine__ecran--gauche {
+    margin-top: 56px;
+  }
+
+  .vitrine__ecran--droite {
+    margin-top: 28px;
+  }
+
+  .vitrine__cercle {
+    position: absolute;
+    left: 55%;
+    top: 28.5%;
+    width: 54%;
+    height: 12%;
+    max-width: none;
+    translate: -50% -50%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .vitrine__cercle path {
+    fill: none;
+    stroke: var(--stylo);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+
+  .vitrine__legende {
+    position: absolute;
+    top: 0;
+    left: 51%;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    font-family: var(--main);
+    font-size: 30px;
+    line-height: 1;
+    color: var(--stylo);
+    white-space: nowrap;
+    transform: rotate(-3deg);
+  }
+
+  .vitrine__legende :global(.vitrine__fleche) {
+    margin-top: 12px;
+  }
+
+  .vitrine__legende :global(.vitrine__fleche-mobile) {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .vitrine {
+      gap: 12px;
+      padding-top: 48px;
+    }
+
+    .vitrine__ecran {
+      flex-basis: 46%;
+    }
+
+    .vitrine__ecran--gauche {
+      margin-top: 36px;
+    }
+
+    .vitrine__ecran--droite {
+      display: none;
+    }
+
+    /* l'annotation passe au-dessus de l'écran de gauche et pointe vers la table */
+    .vitrine__legende {
+      left: 0;
+      align-items: flex-end;
+      font-size: 25px;
+    }
+
+    .vitrine__legende :global(.vitrine__fleche) {
+      display: none;
+    }
+
+    .vitrine__legende :global(.vitrine__fleche-mobile) {
+      display: block;
+      margin-bottom: -22px;
+    }
+  }
+</style>

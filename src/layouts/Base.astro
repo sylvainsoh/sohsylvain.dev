@@ -1,0 +1,116 @@
+---
+import '@fontsource-variable/host-grotesk';
+import '@fontsource/fragment-mono';
+import '@fontsource/nanum-pen-script';
+import '../styles/global.css';
+
+import { getEntry } from 'astro:content';
+import EnTete from '../components/EnTete.astro';
+import Ligne from '../components/Ligne.astro';
+import { dateLongue } from '../lib/texte';
+
+interface Props {
+  titre?: string;
+  description?: string;
+}
+
+const profil = (await getEntry('profil', 'sylvain'))!.data;
+
+const {
+  titre = `${profil.nom}, ${profil.titre}`,
+  description = `${profil.nom}, ${profil.titre} chez Cegid. Lead dev avec une vision produit, en route vers un rôle de ${profil.cible}.`,
+} = Astro.props;
+
+const canonique = new URL(Astro.url.pathname, Astro.site);
+
+const personne = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profil.nom,
+  jobTitle: profil.titre,
+  url: Astro.site?.href,
+  address: { '@type': 'PostalAddress', addressRegion: profil.lieu, addressCountry: 'FR' },
+  sameAs: profil.liens.map((l) => l.href),
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonique} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="author" content={profil.nom} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={profil.nom} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personne)} />
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <EnTete />
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <Ligne as="footer" fin="petit" class="pied">
+      <Fragment slot="marge">v{profil.version}</Fragment>
+      <div class="pied__liens">
+        <span>Mis à jour le {dateLongue(profil.majLe)}</span>
+        <slot name="pied">
+          <a href="/changelog">Changelog complet</a>
+          <a href="/sylvain-soh-cv.pdf">Télécharger le CV</a>
+        </slot>
+        <span>Fait à la main, avec Astro et Vue</span>
+      </div>
+    </Ligne>
+  </body>
+</html>
+
+<style>
+  .evitement {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 50;
+    padding: 10px 14px;
+    background: var(--encre);
+    color: var(--papier);
+    text-decoration: none;
+  }
+
+  .evitement:focus {
+    top: 12px;
+  }
+
+  .pied__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-size: 15px;
+    color: var(--gris);
+  }
+
+  .pied__liens :global(a) {
+    color: var(--encre);
+  }
+
+  .pied__liens :global(a:hover) {
+    color: var(--stylo);
+  }
+</style>

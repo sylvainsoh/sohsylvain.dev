@@ -1,0 +1,40 @@
+# Identité, contact et version courante. Lu par toutes les pages et par le CV.
+sylvain:
+  nom: Sylvain Soh
+  titre: Lead Dev – Candidate Experience
+  cible: Product Engineer
+  # v9 = 9e année de métier (v1 = 2018) ; .2 = 2e mise à jour notable de l'année
+  version: "9.2"
+  majLe: 2026-12-02
+  email: sohsyl20@gmail.com
+  telephone: +33 7 74 42 40 84
+  lieu: Île-de-France
+  mentions:
+    - Permis B
+    - Français, anglais professionnel
+  site: sohsylvain.dev
+  liens:
+    - nom: LinkedIn
+      href: https://www.linkedin.com/in/sylvainsoh/
+    - nom: GitHub
+      href: https://github.com/sylvainsoh
+    - nom: YouTube
+      href: https://www.youtube.com/@shadgramers
+  resume: >-
+    Développeur depuis 2018, aujourd'hui lead de l'équipe expérience candidat chez Cegid.
+    Je construis des sites carrières vus par des millions de candidats, et SIPA, un jeu de
+    cartes que je mène seul, de l'app à l'infrastructure. Prochaine étape : Product Engineer.
+  outils:
+    - Laravel
+    - PHP
+    - Vue.js
+    - JavaScript
+    - TypeScript
+    - Redis
+    - MySQL
+    - Postgres
+    - Flutter
+    - Dart
+    - Git
+    - Scrum
+    - Jira

@@ -1,0 +1,135 @@
+---
+// Une ligne de changelog : type (Ajouté, Amélioré…), texte, annotation et lien éventuels.
+import { enLigne, estExterne, libelles, typo } from '../lib/texte';
+
+interface Props {
+  type: string;
+  texte: string;
+  note?: string;
+  lien?: { texte: string; href: string };
+  source?: string;
+  variante?: 'accueil' | 'changelog';
+}
+
+const { type, texte, note, lien, source, variante = 'changelog' } = Astro.props;
+---
+
+<div class:list={['entree', `entree--${variante}`]}>
+  <span class:list={['entree__type', { 'entree__type--prevu': type === 'prevu' }]}>{libelles[type]}</span>
+  <span class="entree__texte"
+    ><Fragment set:html={enLigne(texte)} />{
+      note && (
+        <span class="entree__note main">
+          {typo(note)}
+        </span>
+      )
+    }</span
+  >
+  {
+    lien && (
+      <a class="entree__lien" href={lien.href} rel={estExterne(lien.href) ? 'noopener' : undefined}>
+        {typo(lien.texte)}
+      </a>
+    )
+  }
+  {source && <span class="entree__source">{source}</span>}
+</div>
+
+<style>
+  .entree {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 16px;
+  }
+
+  .entree__type {
+    flex: 0 0 88px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--gris);
+  }
+
+  .entree__type--prevu {
+    color: var(--stylo);
+  }
+
+  .entree__texte {
+    flex: 1 1 420px;
+    min-width: 0;
+    position: relative;
+  }
+
+  .entree__note {
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 28px;
+    transform: rotate(-4deg);
+  }
+
+  .entree__lien {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .entree__source {
+    font-size: 15px;
+    color: var(--gris);
+  }
+
+  /* Accueil : lignes filetées, annotation posée au-dessus du texte */
+  .entree--accueil {
+    gap: 4px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--filet);
+  }
+
+  .entree--accueil .entree__type {
+    flex-basis: 96px;
+  }
+
+  .entree--accueil .entree__texte {
+    flex-basis: 380px;
+  }
+
+  .entree--accueil .entree__note {
+    position: absolute;
+    right: -6px;
+    top: -14px;
+    margin: 0;
+    font-size: 30px;
+    transform: rotate(-6deg);
+  }
+
+  /* Quand le texte remplit la ligne, l'annotation se range à la fin de la phrase. */
+  @media (max-width: 1099px) {
+    .entree--accueil .entree__note {
+      position: static;
+      display: inline-block;
+      margin-left: 10px;
+      font-size: 28px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .entree {
+      gap: 2px 0;
+    }
+
+    .entree > .entree__type,
+    .entree > .entree__texte {
+      flex: 1 1 100%;
+    }
+
+    .entree--accueil {
+      padding: 12px 0;
+    }
+
+    .entree--accueil .entree__note {
+      position: static;
+      display: inline-block;
+      margin-left: 10px;
+      font-size: 26px;
+    }
+  }
+</style>

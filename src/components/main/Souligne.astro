@@ -1,0 +1,46 @@
+---
+// Souligné au stylo bleu, tracé à la main.
+interface Props {
+  epaisseur?: number;
+  vue?: boolean; // se trace quand il entre à l'écran plutôt qu'au chargement
+}
+const { epaisseur = 3, vue = false } = Astro.props;
+---
+
+<span class="souligne"
+  ><slot /><svg
+    class:list={['trace', { 'trace--vue': vue }]}
+    viewBox="0 0 300 16"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+    ><path
+      d="M3 10 C70 4 160 13 296 5"
+      stroke-width={epaisseur}
+      vector-effect="non-scaling-stroke"></path></svg
+  ></span
+>
+
+<style>
+  .souligne {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  svg {
+    position: absolute;
+    left: 0;
+    bottom: -0.2em;
+    width: 100%;
+    height: 0.3em;
+    max-width: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--stylo);
+    stroke-linecap: round;
+  }
+</style>

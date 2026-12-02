@@ -1,0 +1,98 @@
+# Une version par année de métier depuis 2018 (v1). v0 = la bêta, 2015.
+# type : ajoute | ameliore | corrige | retire | prevu
+# entoure : morceau du titre entouré au stylo ; note : annotation manuscrite.
+- id: v9
+  version: v9
+  periode: "2026"
+  titre: SIPA passe les 100 000 parties
+  entrees:
+    - type: ajoute
+      texte: SIPA dépasse les 100 000 parties jouées, avec des joueurs au Togo, au Bénin et dans la diaspora en France.
+    - type: ajoute
+      texte: Mentor sur les usages de l'IA, journée Mini-Entreprise avec Entreprendre Pour Apprendre et Cegid Solidaire.
+    - type: ameliore
+      texte: Ce site devient un cahier de release. Vous êtes ici.
+
+- id: v8
+  version: v8
+  periode: "2025"
+  titre: Lead Developer, Team Engage · Cegid
+  entoure: Lead Developer
+  note: le vrai virage
+  entrees:
+    - type: ajoute
+      texte: Tech lead de l'équipe Engage, en charge de l'expérience candidat, depuis juillet.
+    - type: ajoute
+      texte: Sortie de SIPA sur Android, iOS et le web en septembre. Flutter, Dart, Postgres.
+
+- id: v6-7
+  version: v6–7
+  periode: 2023 → 2024
+  titre: Développeur full stack · Cegid Talent Acquisition
+  entrees:
+    - type: ajoute
+      texte: Des sites carrières sur mesure à plusieurs millions de visites par mois, en Laravel et Vue.js.
+    - type: ameliore
+      texte: Performance, montée en charge et qualité de code, pour Renault, Decathlon, Lacoste, Burger King ou Transavia.
+    - type: ajoute
+      texte: "« A day in my life as Software Engineer in Paris », ma vidéo la plus vue sur ShaDGramers : 19 000 vues."
+
+- id: v5
+  version: v5
+  periode: "2022"
+  titre: Développeur Magento 2 · Datasolution, en freelance
+  entrees:
+    - type: ajoute
+      texte: Montée en compétence sur Magento 2, puis modules, API et back-office sur mesure pour des boutiques en ligne.
+
+- id: v3-4
+  version: v3–4
+  periode: 2020 → 2022
+  titre: CTO et développeur full stack · Taleen
+  note: premier poste en France
+  entrees:
+    - type: ajoute
+      texte: Refonte complète de l'interface pour la V2 d'un SaaS destiné à la grande distribution.
+    - type: ajoute
+      texte: Lancement autonome des plateformes clients et console centralisée de gestion, en quatre langues.
+    - type: ameliore
+      texte: Management de l'équipe de développement et vision technique, en binôme avec le second CTO.
+    - type: ajoute
+      texte: Diplôme Expert en informatique et systèmes d'information, EPSI Paris, en 2021.
+    - type: ajoute
+      texte: "[ShaDGramers](https://www.youtube.com/@shadgramers), ma chaîne YouTube : actu tech, smartphones et métier de développeur. 38 vidéos, 600 abonnés."
+
+- id: v2
+  version: v2
+  periode: "2019"
+  titre: Développeur web · CNCT, Lomé
+  entrees:
+    - type: ajoute
+      texte: e-CNCT, un logiciel de gestion du stock et des demandes qui remplace les cahiers des services généraux.
+      note: ironique, non ?
+    - type: ajoute
+      texte: Support utilisateur et maintenance de niveau 1.
+
+- id: v1
+  version: v1
+  periode: "2018"
+  titre: All Buy Express · SIMS Technologie, Lomé
+  entrees:
+    - type: ajoute
+      texte: Une plateforme de vente en ligne et de livraison à la demande, livrée en trois mois.
+    - type: ajoute
+      texte: Paiement mobile T-Money et suivi des livreurs en temps réel.
+    - type: ajoute
+      texte: "Télavi, carnet de couture électronique pour les tailleurs : site Laravel, design et gestion de projet, jusqu'en 2021."
+    - type: ajoute
+      texte: Licence en génie logiciel, Institut Africain d'Informatique, mémoire avec mention très bien.
+
+- id: v0
+  version: v0
+  periode: "2015"
+  titre: La bêta
+  note: tout a commencé là
+  attenue: true
+  entrees:
+    - type: ajoute
+      texte: Vainqueur du Marathon de programmation de l'IAI, en équipe de trois.

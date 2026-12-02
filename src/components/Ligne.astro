@@ -1,0 +1,109 @@
+---
+// Une ligne du cahier : la colonne de marge (versions, dates) et le corps, séparés par la marge rouge.
+// Sur mobile, la marge devient une ligne continue à gauche et son contenu passe au-dessus du corps.
+interface Props {
+  id?: string;
+  as?: 'section' | 'footer' | 'div' | 'article';
+  haut?: boolean; // première ligne de page : plus d'air en haut
+  fin?: 'normal' | 'grand' | 'petit';
+  class?: string;
+  'aria-labelledby'?: string;
+}
+
+const { id, as: Balise = 'section', haut = false, fin = 'normal', class: classe, ...reste } = Astro.props;
+---
+
+<Balise id={id} class:list={['ligne', { 'ligne--haut': haut }, `ligne--${fin}`, classe]} {...reste}>
+  <div class="ligne__marge"><slot name="marge" /></div>
+  <div class="ligne__corps"><slot /></div>
+</Balise>
+
+<style>
+  .ligne {
+    max-width: var(--largeur);
+    margin-inline: auto;
+    padding-inline: var(--bord);
+    display: grid;
+    grid-template-columns: var(--col-marge) minmax(0, 1fr);
+  }
+
+  .ligne__marge {
+    padding: 8px 24px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--gris);
+  }
+
+  .ligne__corps {
+    min-width: 0;
+    border-left: 2px solid var(--marge);
+    padding: 0 0 88px var(--gouttiere);
+  }
+
+  .ligne--haut > .ligne__marge,
+  .ligne--haut > .ligne__corps {
+    padding-top: 64px;
+  }
+
+  .ligne--grand > .ligne__corps {
+    padding-bottom: 96px;
+  }
+
+  .ligne--petit > .ligne__corps {
+    padding-bottom: 48px;
+  }
+
+  @media (max-width: 1023px) {
+    .ligne {
+      --col-marge: 128px;
+      --gouttiere: 32px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .ligne {
+      position: relative;
+      display: block;
+      padding: 0 20px 0 46px;
+    }
+
+    .ligne::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 23px;
+      width: 2px;
+      background: var(--marge);
+    }
+
+    .ligne__marge {
+      padding: 0 0 10px;
+    }
+
+    .ligne__corps {
+      border-left: 0;
+      padding: 0 0 48px;
+    }
+
+    .ligne--haut > .ligne__marge {
+      padding-top: 28px;
+    }
+
+    .ligne--haut > .ligne__corps {
+      padding-top: 0;
+    }
+
+    .ligne--grand > .ligne__corps {
+      padding-bottom: 56px;
+    }
+
+    .ligne--petit > .ligne__corps {
+      padding-bottom: 32px;
+    }
+  }
+</style>

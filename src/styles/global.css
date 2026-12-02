@@ -1,0 +1,205 @@
+/* Identité « Changelog + Carnet » : la marge rouge pour les versions,
+   le stylo bleu pour la main, l'encre pour le reste. */
+
+:root {
+  --papier: #ffffff;
+  --encre: #16161a;
+  --encre-2: #3b3b42;
+  --gris: #5e5e66;
+  --filet: #e4e4ea;
+  --marge: #e2474f;
+  --stylo: #2a3eb1;
+
+  --sans: 'Host Grotesk Variable', 'Host Grotesk', system-ui, sans-serif;
+  --mono: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --main: 'Nanum Pen Script', 'Bradley Hand', cursive;
+
+  --largeur: 1240px;
+  --col-marge: 176px;
+  --gouttiere: 48px;
+  --bord: 24px;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 80px; /* l'en-tête reste collé en haut */
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--stylo);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--encre);
+}
+
+:focus-visible {
+  outline: 2px solid var(--stylo);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: #dfe3fb;
+  color: var(--encre);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Typo utilitaires ---------- */
+
+.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--gris);
+  letter-spacing: 0;
+}
+
+.main {
+  font-family: var(--main);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--stylo);
+  letter-spacing: 0;
+}
+
+.h2 {
+  font-size: clamp(26px, 1.2rem + 1vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.chapo {
+  font-size: clamp(17px, 0.9rem + 0.4vw, 20px);
+  line-height: 1.55;
+  color: var(--encre-2);
+}
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  background: var(--encre);
+  color: var(--papier);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color 0.15s ease;
+}
+
+.bouton:hover {
+  background: var(--stylo);
+  color: var(--papier);
+}
+
+.lien-fort {
+  color: var(--encre);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.lien-fort:hover {
+  color: var(--stylo);
+}
+
+/* ---------- Tracé « à la main » ---------- */
+/* Soulignés et cercles se dévoilent de gauche à droite, comme un trait de stylo. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .trace {
+    animation: tracer 0.8s cubic-bezier(0.6, 0.1, 0.3, 1) 0.3s both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .trace--vue {
+      animation: tracer linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 40%;
+    }
+  }
+}
+
+@keyframes tracer {
+  from {
+    clip-path: inset(-40% 100% -40% -10%);
+  }
+  to {
+    clip-path: inset(-40% -10% -40% -10%);
+  }
+}

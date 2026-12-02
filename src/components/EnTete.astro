@@ -1,0 +1,140 @@
+---
+import { getEntry } from 'astro:content';
+import BadgeVersion from './vue/BadgeVersion.vue';
+import MenuMobile from './vue/MenuMobile.vue';
+import { expliquerVersion } from '../lib/texte';
+
+const profil = (await getEntry('profil', 'sylvain'))!.data;
+const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const liens = [
+  { href: '/', label: 'Maintenant' },
+  { href: '/changelog', label: 'Changelog' },
+  { href: '/#travaux', label: 'Travaux' },
+  { href: '/#carnet', label: 'Carnet' },
+  { href: '/cv', label: 'CV' },
+].map((l) => ({ ...l, actif: l.href === chemin }));
+---
+
+<header class="entete">
+  <div class="entete__marque">
+    <a class="entete__nom" href="/">{profil.nom}</a>
+    <BadgeVersion
+      client:idle
+      version={profil.version}
+      explication={expliquerVersion(profil.version)}
+      lienChangelog="/changelog"
+    />
+  </div>
+
+  <nav class="entete__nav" aria-label="Navigation principale">
+    {
+      liens.map((l) => (
+        <a href={l.href} aria-current={l.actif ? 'page' : undefined}>
+          {l.label}
+          {l.actif && (
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" class="trace">
+              <path d="M2 6 C30 2 62 8 96 3" vector-effect="non-scaling-stroke" />
+            </svg>
+          )}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="entete__mobile">
+    <MenuMobile client:media="(max-width: 760px)" liens={liens} version={profil.version} email={profil.email} />
+  </div>
+</header>
+
+<style>
+  .entete {
+    max-width: var(--largeur);
+    margin-inline: auto;
+    padding: 24px var(--bord) 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+  }
+
+  .entete__marque {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .entete__nom {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--encre);
+    text-decoration: none;
+  }
+
+  .entete__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 28px;
+    font-size: 16px;
+  }
+
+  .entete__nav a {
+    position: relative;
+    padding: 10px 0;
+    color: var(--encre);
+    text-decoration: none;
+  }
+
+  .entete__nav a:hover {
+    color: var(--stylo);
+  }
+
+  .entete__nav svg {
+    position: absolute;
+    left: -4px;
+    bottom: 2px;
+    width: calc(100% + 8px);
+    height: 10px;
+    max-width: none;
+    overflow: visible;
+  }
+
+  .entete__nav path {
+    fill: none;
+    stroke: var(--stylo);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  .entete__mobile {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .entete {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 64px;
+      padding: 0 20px;
+      flex-wrap: nowrap;
+      background: var(--papier);
+      border-bottom: 1px solid var(--filet);
+    }
+
+    .entete__nom {
+      font-size: 19px;
+    }
+
+    .entete__nav {
+      display: none;
+    }
+
+    .entete__mobile {
+      display: block;
+    }
+  }
+</style>
