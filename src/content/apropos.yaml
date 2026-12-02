@@ -31,9 +31,9 @@ sylvain:
     # code : code ISO numérique du pays (Togo 768, France 250…) ; lon / lat : où poser le point ;
     # gauche : true écrit le nom à gauche du point, pour ne pas couvrir un pays voisin.
     pays:
-      - { code: "768", nom: Togo, detail: "Kara, Lomé", lon: 1.1, lat: 7.1, gauche: true }
+      - { code: "768", nom: Togo, lon: 1.1, lat: 7.1, gauche: true }
       - { code: "204", nom: Bénin, lon: 2.6, lat: 10.6 }
-      - { code: "250", nom: France, detail: Île-de-France, lon: 2.4, lat: 47.2 }
+      - { code: "250", nom: France, lon: 2.4, lat: 47.2 }
       - { code: "724", nom: Espagne, lon: -3.6, lat: 40.2 }
       - { code: "620", nom: Portugal, lon: -8.1, lat: 39.6, gauche: true }
 
@@ -46,7 +46,7 @@ sylvain:
       verticale, des figurines sur des étagères et une affiche Avengers.
     # x, y, rx, ry : le rond au stylo ; px, py : la pastille (photo de 1500 × 1620).
     objets:
-      - { nom: Écran ultra-large incurvé, x: 878, y: 960, rx: 480, ry: 240, px: 1240, py: 810 }
+      - { nom: Samsung Odyssey G9, detail: écran ultra-large incurvé, x: 878, y: 960, rx: 480, ry: 240, px: 1240, py: 810 }
       - { nom: MacBook Pro M1 Pro, detail: "2021, sur support vertical", x: 785, y: 1150, rx: 150, ry: 130, px: 690, py: 1130 }
       - { nom: iPad Pro M1, detail: "2021, avec Apple Pencil", x: 1015, y: 1200, rx: 135, ry: 145, px: 1140, py: 1280 }
       - { nom: Logitech MX Keys, detail: avec repose-poignets, x: 745, y: 1370, rx: 225, ry: 130, px: 545, py: 1285 }
