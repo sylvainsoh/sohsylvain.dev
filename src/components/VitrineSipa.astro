@@ -125,6 +125,13 @@ const [gauche, centre, droite] = captures;
     display: none;
   }
 
+  /* Colonne étroite : l'annotation, plus petite, reste dans la page. */
+  @media (max-width: 1240px) {
+    .vitrine__legende {
+      font-size: 24px;
+    }
+  }
+
   @media (max-width: 760px) {
     .vitrine {
       gap: 12px;

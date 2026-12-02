@@ -682,9 +682,18 @@ const carnetPublie = carnet.some((n) => !n.data.brouillon);
     height: auto;
   }
 
+  /* ----- Petit écran d'ordinateur : la note reste au-dessus de la photo, loin du titre ----- */
+
+  @media (max-width: 1279px) {
+    .accroche__photo figcaption {
+      left: -40px;
+      top: -66px;
+    }
+  }
+
   /* ----- Tablette : la photo passe sous le texte ----- */
 
-  @media (max-width: 1099px) {
+  @media (max-width: 1119px) {
     .accroche__photo {
       flex-basis: 100%;
       max-width: 420px;
