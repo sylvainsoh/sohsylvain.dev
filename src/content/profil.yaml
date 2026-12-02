@@ -21,9 +21,10 @@ sylvain:
     - nom: YouTube
       href: https://www.youtube.com/@shadgramers
   resume: >-
-    Développeur depuis 2018, aujourd'hui lead de l'équipe expérience candidat chez Cegid.
-    Je construis des sites carrières vus par des millions de candidats, et SIPA, un jeu de
-    cartes que je mène seul, de l'app à l'infrastructure. Prochaine étape : Product Engineer.
+    Huit ans à livrer des produits utilisés pour de vrai : des sites carrières à plusieurs
+    millions de visites chez Cegid, où je lead l'équipe expérience candidat, un SaaS pour la
+    grande distribution mené comme CTO, et SIPA, un jeu de cartes lancé seul et joué 100 000 fois.
+    Prochaine étape : Product Engineer.
   outils:
     - Laravel
     - PHP
