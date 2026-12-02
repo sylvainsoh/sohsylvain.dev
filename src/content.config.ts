@@ -9,8 +9,12 @@ const lien = z.object({ texte: z.string(), href: z.string() });
 // Type d'entrée façon changelog
 const typeEntree = z.enum(['ajoute', 'ameliore', 'corrige', 'retire', 'prevu']);
 
+// D'où vient une ligne : on ne mélange pas le poste, les clients et les projets perso.
+const cadre = z.enum(['entreprise', 'freelance', 'perso', 'formation', 'benevolat']);
+
 const entree = z.object({
   type: typeEntree,
+  cadre: cadre.optional(),
   texte: z.string(), // accepte les liens [texte](url)
   note: z.string().optional(), // annotation manuscrite
   lien: lien.optional(),
@@ -45,8 +49,10 @@ const accueil = defineCollection({
     sousTitre: z.string(),
     photo: z.object({ alt: z.string(), legende: z.string() }),
     notes: z.object({ marge: z.string(), titre: z.string(), entrees: z.array(entree) }),
-    travaux: z.object({ marge: z.string(), titre: z.string() }),
-    carnet: z.object({ marge: z.string(), titre: z.string(), video: z.string() }),
+    parcours: z.object({ marge: z.string(), titre: z.string(), lien: z.string() }),
+    freelance: z.object({ marge: z.string(), titre: z.string() }),
+    projets: z.object({ marge: z.string(), titre: z.string() }),
+    carnet: z.object({ marge: z.string(), titre: z.string() }),
     roadmap: z.object({
       marge: z.string(),
       version: z.string(),
@@ -74,20 +80,29 @@ const parcours = defineCollection({
   loader: file('src/content/parcours.yaml'),
   schema: z.object({
     type: z.enum(['experience', 'formation']),
+    cadre: z.enum(['entreprise', 'freelance']).optional(), // expériences seulement
     periode: z.string(),
     titre: z.string(),
     structure: z.string(),
     texte: z.string().optional(),
+    texteCv: z.string().optional(), // version courte pour le CV
+    cv: z.boolean().default(true), // false = sur le site seulement
+    ordre: z.number().default(0), // départage deux lignes de la même année : plus petit = plus haut
+    lien: lien.optional(),
+    // Aperçu du site rendu (fichier de src/assets/apercus/) : la ligne devient une carte.
+    apercu: z
+      .object({ fichier: z.string(), alt: z.string(), adresse: z.string(), note: z.string().optional() })
+      .optional(),
   }),
 });
 
-const travaux = defineCollection({
-  loader: file('src/content/travaux.yaml'),
+// Projets perso uniquement (le travail en entreprise et pour des clients est dans parcours).
+const projets = defineCollection({
+  loader: file('src/content/projets.yaml'),
   schema: z.object({
     ordre: z.number(),
     titre: z.string(),
     periode: z.string(),
-    cadre: z.string().optional(),
     texte: z.string(), // version site
     texteCv: z.string().optional(), // version CV (plus courte) ; absent = pas au CV
     titreCv: z.string().optional(),
@@ -114,4 +129,4 @@ const carnet = defineCollection({
   }),
 });
 
-export const collections = { profil, accueil, changelog, parcours, travaux, carnet };
+export const collections = { profil, accueil, changelog, parcours, projets, carnet };

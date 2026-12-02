@@ -6,17 +6,21 @@ import '@fontsource/fragment-mono';
 import '@fontsource/nanum-pen-script';
 import '../styles/global.css';
 
+import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
-import tete from '../assets/dessins/tete.svg?url';
+import memoji from '../assets/photos/memoji.png';
 import { anneeDebut, moisAnnee, typo } from '../lib/texte';
 
 const profil = (await getEntry('profil', 'sylvain'))!.data;
 const parcours = (await getCollection('parcours'))
   .map((p) => p.data)
-  .sort((a, b) => anneeDebut(b.periode) - anneeDebut(a.periode));
-const experiences = parcours.filter((p) => p.type === 'experience');
+  .sort((a, b) => anneeDebut(b.periode) - anneeDebut(a.periode) || a.ordre - b.ordre);
+// Le poste, les clients et les projets perso, chacun dans sa section.
+// cv: false = projet montré sur le site seulement.
+const experiences = parcours.filter((p) => p.type === 'experience' && p.cadre === 'entreprise' && p.cv);
+const missions = parcours.filter((p) => p.type === 'experience' && p.cadre === 'freelance' && p.cv);
 const formations = parcours.filter((p) => p.type === 'formation');
-const projets = (await getCollection('travaux'))
+const projets = (await getCollection('projets'))
   .map((t) => t.data)
   .filter((t) => t.texteCv)
   .sort((a, b) => a.ordre - b.ordre);
@@ -45,7 +49,7 @@ const majeure = profil.version.split('.')[0];
 
     <main class="feuille">
       <div class="feuille__marge" aria-hidden="true"></div>
-      <img class="feuille__portrait" src={tete} alt="Autoportrait au trait de Sylvain" width="108" height="108" />
+      <Image class="feuille__portrait" src={memoji} alt="Sylvain en mémoji" width={180} />
 
       <div class="feuille__contenu">
         <header class="bloc">
@@ -70,28 +74,33 @@ const majeure = profil.version.split('.')[0];
           <p class="bloc__corps profil">{typo(profil.resume)}</p>
         </section>
 
-        <section class="groupe">
-          <h2 class="bloc">
-            <span class="bloc__marge">Expérience</span>
-          </h2>
-          {
-            experiences.map((e) => (
-              <div class="bloc">
-                <span class="bloc__marge periode">{e.periode}</span>
-                <div class="bloc__corps">
-                  <h3>
-                    {typo(e.titre)} · {typo(e.structure)}
-                  </h3>
-                  {e.texte && <p class="texte">{typo(e.texte)}</p>}
+        {
+          [
+            { titre: 'Expérience', lignes: experiences },
+            { titre: 'Freelance', lignes: missions },
+          ].map((g) => (
+            <section class="groupe">
+              <h2 class="bloc">
+                <span class="bloc__marge">{g.titre}</span>
+              </h2>
+              {g.lignes.map((e) => (
+                <div class="bloc">
+                  <span class="bloc__marge periode">{e.periode}</span>
+                  <div class="bloc__corps">
+                    <h3>
+                      {typo(e.titre)} · {typo(e.structure)}
+                    </h3>
+                    {(e.texteCv ?? e.texte) && <p class="texte">{typo((e.texteCv ?? e.texte)!)}</p>}
+                  </div>
                 </div>
-              </div>
-            ))
-          }
-        </section>
+              ))}
+            </section>
+          ))
+        }
 
         <section class="groupe">
           <h2 class="bloc">
-            <span class="bloc__marge">Projets</span>
+            <span class="bloc__marge">Projets perso</span>
           </h2>
           {
             projets.map((p) => (
@@ -169,7 +178,7 @@ const majeure = profil.version.split('.')[0];
     width: 794px;
     height: 1123px;
     margin: 0 auto 40px;
-    padding: 60px 60px 56px;
+    padding: 52px 60px 56px;
     overflow: hidden;
     background: var(--papier);
     box-shadow: 0 20px 50px -30px rgb(22 22 26 / 0.35);
@@ -186,22 +195,22 @@ const majeure = profil.version.split('.')[0];
 
   .feuille__portrait {
     position: absolute;
-    top: 40px;
+    top: 34px;
     right: 52px;
-    width: 108px;
-    height: 108px;
+    width: auto;
+    height: 116px;
   }
 
   .feuille__contenu {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 16px;
   }
 
   .groupe {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 9px;
   }
 
   .bloc {

@@ -15,17 +15,20 @@ accueil:
     titre: Dans cette version
     entrees:
       - type: ajoute
+        cadre: perso
         texte: SIPA dépasse les 100 000 parties jouées, sur Android, iOS et le web.
         note: enfin !
         lien:
           texte: Découvrir SIPA
           href: https://sipa.shadgramers.com
       - type: ameliore
+        cadre: entreprise
         texte: Tech lead de la Team Engage, l'équipe de l'expérience candidat chez Cegid, depuis juillet 2025.
         lien:
           texte: Voir v8
           href: /changelog#v8
       - type: ajoute
+        cadre: benevolat
         texte: Mentor sur les usages de l'IA pour une journée Mini-Entreprise, avec Entreprendre Pour Apprendre.
         source: Cegid Solidaire
       - type: prevu
@@ -34,16 +37,21 @@ accueil:
           texte: La roadmap
           href: "#roadmap"
 
-  travaux:
-    marge: Travaux
-    titre: Ce que j'ai construit
+  # Trois sections bien séparées : en entreprise, pour des clients, pour moi.
+  parcours:
+    marge: En entreprise
+    titre: Mon parcours en entreprise
+    lien: Le détail, année par année
+  freelance:
+    marge: Freelance
+    titre: Missions freelance, 2018 → 2026
+  projets:
+    marge: Projets perso
+    titre: Ce que je construis à côté
 
   carnet:
     marge: Carnet
     titre: Ce que j'en retiens
-    video: >-
-      Avant le carnet, il y a eu la chaîne : [ShaDGramers sur YouTube](https://www.youtube.com/@shadgramers).
-      Actu tech, smartphones et métier de développeur, en 38 vidéos.
 
   roadmap:
     marge: Prochaine version

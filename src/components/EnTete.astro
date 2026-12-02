@@ -10,7 +10,8 @@ const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
 const liens = [
   { href: '/', label: 'Maintenant' },
   { href: '/changelog', label: 'Changelog' },
-  { href: '/#travaux', label: 'Travaux' },
+  { href: '/#parcours', label: 'Parcours' },
+  { href: '/#projets', label: 'Projets' },
   { href: '/#carnet', label: 'Carnet' },
   { href: '/cv', label: 'CV' },
 ].map((l) => ({ ...l, actif: l.href === chemin }));

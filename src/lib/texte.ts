@@ -62,6 +62,15 @@ export const libelles: Record<string, string> = {
   prevu: 'Prévu',
 };
 
+/** Étiquette du cadre d'une ligne : en entreprise, pour un client, pour moi… */
+export const cadres: Record<string, string> = {
+  entreprise: 'entreprise',
+  freelance: 'freelance',
+  perso: 'perso',
+  formation: 'formation',
+  benevolat: 'bénévolat',
+};
+
 export const estExterne = (href: string) => /^https?:/.test(href);
 
 /** Les collections ne gardent pas l'ordre des fichiers : on trie nous-mêmes. */

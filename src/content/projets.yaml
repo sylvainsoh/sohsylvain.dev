@@ -1,10 +1,11 @@
-# Projets. accueil : vedette | liste | non. texteCv absent = pas dans le CV.
+# Projets perso : ce que je construis pour moi, hors entreprise et hors clients.
+# (Le parcours en entreprise et les missions freelance sont dans parcours.yaml.)
+# accueil : vedette | liste | non. texteCv absent = pas dans le CV.
 # captures : fichiers de src/assets/sipa/.
 - id: sipa
   ordre: 1
   titre: SIPA
   periode: 2025 → aujourd'hui
-  cadre: projet perso
   texte: "Le jeu de cartes de mon enfance, pour jouer avec ses proches à distance. App Flutter, serveur Dart et Postgres, infrastructure, support, visuels : tout, en solo."
   titreCv: SIPA · jeu de cartes d'Afrique de l'Ouest
   periodeCv: 2025 → auj.
@@ -27,32 +28,14 @@
       alt: "SIPA : les tournois"
   annotation: Wiyao, l'IA à battre
 
-- id: sites-carrieres
-  ordre: 2
-  titre: Sites carrières · Cegid
-  periode: 2023 → aujourd'hui
-  texte: Des sites carrières à plusieurs millions de visites par mois, pour Renault, Decathlon, Lacoste ou Transavia. Laravel, Vue.js, performance.
-
-- id: taleen
-  ordre: 3
-  titre: Taleen · CTO
-  periode: 2020 → 2022
-  texte: "Un SaaS pour la grande distribution, du prototype à la V2 : console multi-clients, lancement automatique des plateformes, quatre langues, une équipe à mener."
-
 - id: shadgramers
-  ordre: 4
-  titre: ShaDGramers
+  ordre: 2
+  titre: ShaDGramers · chaîne YouTube
   periode: 2020 → 2024
-  texte: Ma chaîne YouTube tech, 38 vidéos.
+  texte: "Actu tech, smartphones et métier de développeur : 38 vidéos, 600 abonnés. « A day in my life as Software Engineer in Paris » a fait 19 000 vues."
   titreCv: ShaDGramers · chaîne YouTube tech
   texteCv: "38 vidéos sur l'actu tech et le métier de développeur, 600 abonnés. « A day in my life as Software Engineer in Paris » : 19 000 vues."
-  accueil: non
-
-- id: telavi
-  ordre: 5
-  titre: Télavi
-  periode: 2018 → 2021
-  texte: Carnet de couture électronique pour les tailleurs.
-  titreCv: Télavi · ShaDGramers
-  texteCv: "Carnet de couture électronique pour les tailleurs : site Laravel, design, gestion de projet."
-  accueil: non
+  lien:
+    texte: Voir la chaîne
+    href: https://www.youtube.com/@shadgramers
+  accueil: liste

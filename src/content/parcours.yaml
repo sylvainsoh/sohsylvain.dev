@@ -1,6 +1,13 @@
-# Expériences et formations, dans l'ordre du CV (le plus récent d'abord).
+# Parcours, dans l'ordre du CV (le plus récent d'abord).
+# type : experience | formation
+# texteCv : version courte pour le CV (sinon le CV reprend texte). cv: false = sur le site seulement.
+# ordre : départage deux lignes qui commencent la même année (plus petit = plus haut, 0 par défaut).
+# apercu : capture du site rendu (src/assets/apercus/) ; la mission s'affiche alors en carte sur l'accueil.
+# cadre (expériences) : entreprise = poste ou stage dans une structure ;
+# freelance = mission pour un client (en solo ou avec ShaDGramers, studio tech à trois ingénieurs).
 - id: cegid-lead
   type: experience
+  cadre: entreprise
   periode: 2025 → auj.
   titre: Lead Developer, Team Engage
   structure: Cegid Talent Acquisition
@@ -8,20 +15,54 @@
 
 - id: cegid-fullstack
   type: experience
+  cadre: entreprise
   periode: 2023 → 2025
   titre: Développeur full stack
   structure: Cegid Talent Acquisition
   texte: Sites carrières sur mesure à plusieurs millions de visites par mois, pour Renault, Decathlon, Lacoste ou Transavia. Performance, montée en charge, qualité de code.
 
+- id: namy-avocat
+  type: experience
+  cadre: freelance
+  periode: "2026"
+  titre: Développeur full stack et designer
+  structure: Namy Avocat, cabinet d'avocate à Poitiers
+  texte: "L'identité visuelle, le site et le back office du cabinet, de la charte au déploiement. Next.js, Payload CMS, SQLite : blog, rôles de rédaction, audience sans cookie."
+  texteCv: "Identité visuelle, site et back office du cabinet. Next.js, Payload CMS, SQLite."
+  apercu:
+    fichier: namy-cabinet.jpg
+    alt: "Le site Namy Avocat, page Le cabinet : « Maître Naneh » en grand sur fond bleu nuit, autour de son portrait"
+    adresse: namy-avocat.fr/cabinet
+    note: bientôt en ligne
+
+- id: eons-burger
+  type: experience
+  cadre: freelance
+  cv: false
+  ordre: 1
+  periode: "2026"
+  titre: Développeur front-end
+  structure: Eon's Burger, Champigny-sur-Marne
+  texte: "Le site de commande d'un restaurant de burgers : carte, configurateur de burger, panier, commande envoyée par WhatsApp, sans backend. React, TypeScript, Vite. Et les affiches du restaurant."
+  lien:
+    texte: Voir le site
+    href: https://eons-burger.shadgramers.com
+  apercu:
+    fichier: eons-burger.jpg
+    alt: "Le site Eon's Burger : l'accueil sombre, le titre en jaune et un burger au centre"
+    adresse: eons-burger.shadgramers.com
+
 - id: datasolution
   type: experience
+  cadre: freelance
   periode: 2022 → 2023
   titre: Développeur Magento 2
-  structure: Datasolution, freelance
-  texte: Modules, API et back-office sur mesure pour des boutiques en ligne.
+  structure: Datasolution, agence e-commerce
+  texte: Six mois de mission. Modules, API et back-office sur mesure pour des boutiques en ligne.
 
 - id: taleen
   type: experience
+  cadre: entreprise
   periode: 2020 → 2022
   titre: CTO et développeur full stack
   structure: Taleen
@@ -29,15 +70,25 @@
 
 - id: cnct
   type: experience
+  cadre: entreprise
   periode: "2019"
-  titre: Développeur web
+  titre: Développeur web (stage)
   structure: CNCT, Lomé
   texte: "e-CNCT : gestion du stock et des demandes des services généraux, à la place du suivi papier."
 
+- id: telavi
+  type: experience
+  cadre: freelance
+  periode: 2018 → 2021
+  titre: Développeur web et designer
+  structure: Télavi, via ShaDGramers
+  texte: "Avec ShaDGramers, notre studio tech à trois ingénieurs : le site Laravel de Télavi, application mobile de gestion pour tailleurs et couturiers. Développement, design, gestion de projet."
+
 - id: sims
   type: experience
+  cadre: entreprise
   periode: "2018"
-  titre: Développeur web
+  titre: Développeur web (stage)
   structure: SIMS Technologie, Lomé
   texte: "All Buy Express, vente en ligne et livraison à la demande livrée en trois mois : paiement mobile T-Money, suivi des livreurs en temps réel."
 

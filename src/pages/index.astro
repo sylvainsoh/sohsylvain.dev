@@ -11,16 +11,28 @@ import Fleche from '../components/main/Fleche.astro';
 import CopierEmail from '../components/vue/CopierEmail.vue';
 
 import photo from '../assets/photos/sylvain.jpeg';
-import buste from '../assets/dessins/buste.svg?url';
+import memoji from '../assets/photos/memoji.png';
 import signature from '../assets/dessins/signature.svg?url';
-import { dateCourte, enLigne, estExterne, typo } from '../lib/texte';
+import { anneeDebut, dateCourte, estExterne, typo } from '../lib/texte';
+import { apercu } from '../lib/images';
 
 const profil = (await getEntry('profil', 'sylvain'))!.data;
 const page = (await getEntry('accueil', 'accueil'))!.data;
 
-const travaux = (await getCollection('travaux')).map((t) => t.data).sort((a, b) => a.ordre - b.ordre);
-const vedette = travaux.find((t) => t.accueil === 'vedette');
-const liste = travaux.filter((t) => t.accueil === 'liste');
+// Trois sections qui ne se mélangent pas : en entreprise, pour des clients, pour moi.
+const experiences = (await getCollection('parcours'))
+  .map((p) => p.data)
+  .filter((p) => p.type === 'experience')
+  .sort((a, b) => anneeDebut(b.periode) - anneeDebut(a.periode) || a.ordre - b.ordre);
+const enEntreprise = experiences.filter((e) => e.cadre === 'entreprise');
+const pourDesClients = experiences.filter((e) => e.cadre === 'freelance');
+// Les missions dont on a un aperçu du site passent en cartes, côte à côte.
+const enCartes = pourDesClients.filter((e) => e.apercu);
+const enLignes = pourDesClients.filter((e) => !e.apercu);
+
+const projets = (await getCollection('projets')).map((p) => p.data).sort((a, b) => a.ordre - b.ordre);
+const vedette = projets.find((p) => p.accueil === 'vedette');
+const liste = projets.filter((p) => p.accueil === 'liste');
 
 const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.data.ordre);
 ---
@@ -49,14 +61,22 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
       </div>
 
       <figure class="accroche__photo">
-        <Image
-          src={photo}
-          alt={page.photo.alt}
-          widths={[300, 600, 840]}
-          sizes="(max-width: 760px) calc(100vw - 66px), 300px"
-          loading="eager"
-          fetchpriority="high"
-        />
+        <div class="accroche__cadre">
+          <!-- cadre repassé au stylo, posé de travers derrière la photo -->
+          <svg class="accroche__trait trace" viewBox="0 0 300 360" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M44 7 C120 3 200 6 268 8 C287 9 295 21 294 42 C292 140 296 250 293 322 C292 343 281 352 260 353 C180 356 100 351 38 354 C17 355 6 343 7 322 C9 230 4 130 7 40 C8 19 18 8 42 6 C80 4 110 7 150 5"
+              vector-effect="non-scaling-stroke"></path>
+          </svg>
+          <Image
+            src={photo}
+            alt={page.photo.alt}
+            widths={[300, 600, 840]}
+            sizes="(max-width: 760px) calc(100vw - 66px), 300px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
         <figcaption class="main">
           {typo(page.photo.legende)}<Fleche forme="vers-photo" class="accroche__fleche" />
         </figcaption>
@@ -75,20 +95,104 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
     </div>
   </Ligne>
 
-  <!-- Travaux -->
-  <Ligne id="travaux" aria-labelledby="titre-travaux">
-    <Fragment slot="marge">{page.travaux.marge}</Fragment>
+  <!-- En entreprise -->
+  <Ligne id="parcours" aria-labelledby="titre-parcours">
+    <Fragment slot="marge">{page.parcours.marge}</Fragment>
+    <div class="pile">
+      <h2 id="titre-parcours" class="h2">{typo(page.parcours.titre)}</h2>
+      <div class="filets">
+        {
+          enEntreprise.map((e) => (
+            <div class="travail">
+              <span class="travail__periode mono">{typo(e.periode)}</span>
+              <span class="travail__texte">
+                <h3 class="travail__titre">{typo(e.titre)}</h3>
+                <span class="travail__structure">{typo(e.structure)}</span>
+                {e.texte && <span>{typo(e.texte)}</span>}
+                {e.lien && (
+                  <a class="travail__lien" href={e.lien.href} rel={estExterne(e.lien.href) ? 'noopener' : undefined}>
+                    {typo(e.lien.texte)}
+                  </a>
+                )}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+      <a class="lien-fort pile__suite" href="/changelog">{typo(page.parcours.lien)}</a>
+    </div>
+  </Ligne>
+
+  <!-- Pour des clients -->
+  <Ligne id="freelance" aria-labelledby="titre-freelance">
+    <Fragment slot="marge">{page.freelance.marge}</Fragment>
     <div class="pile pile--large">
-      <h2 id="titre-travaux" class="h2">{typo(page.travaux.titre)}</h2>
+      <h2 id="titre-freelance" class="h2">{typo(page.freelance.titre)}</h2>
+      <div class="cartes">
+        {
+          enCartes.map((e) => (
+            <article class="carte">
+              <div class="carte__ecran">
+                <span class="carte__adresse mono" aria-hidden="true">
+                  {e.apercu!.adresse}
+                </span>
+                <Image
+                  src={apercu(e.apercu!.fichier)}
+                  alt={e.apercu!.alt}
+                  widths={[420, 840, 1200]}
+                  sizes="(max-width: 760px) calc(100vw - 66px), (max-width: 1099px) 45vw, 460px"
+                  loading="lazy"
+                />
+                {e.apercu!.note && <span class="carte__note main">{typo(e.apercu!.note)}</span>}
+              </div>
+              <div class="carte__texte">
+                <span class="mono">{typo(e.periode)}</span>
+                <h3 class="travail__titre">{typo(e.titre)}</h3>
+                <span class="travail__structure">{typo(e.structure)}</span>
+                {e.texte && <span>{typo(e.texte)}</span>}
+                {e.lien && (
+                  <a class="travail__lien" href={e.lien.href} rel={estExterne(e.lien.href) ? 'noopener' : undefined}>
+                    {typo(e.lien.texte)}
+                  </a>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <div class="filets">
+        {
+          enLignes.map((e) => (
+            <div class="travail">
+              <span class="travail__periode mono">{typo(e.periode)}</span>
+              <span class="travail__texte">
+                <h3 class="travail__titre">{typo(e.titre)}</h3>
+                <span class="travail__structure">{typo(e.structure)}</span>
+                {e.texte && <span>{typo(e.texte)}</span>}
+                {e.lien && (
+                  <a class="travail__lien" href={e.lien.href} rel={estExterne(e.lien.href) ? 'noopener' : undefined}>
+                    {typo(e.lien.texte)}
+                  </a>
+                )}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Ligne>
+
+  <!-- Projets perso -->
+  <Ligne id="projets" aria-labelledby="titre-projets">
+    <Fragment slot="marge">{page.projets.marge}</Fragment>
+    <div class="pile pile--large">
+      <h2 id="titre-projets" class="h2">{typo(page.projets.titre)}</h2>
 
       {
         vedette && (
           <article class="vedette">
             <div class="vedette__texte">
-              <span class="mono">
-                {typo(vedette.periode)}
-                {vedette.cadre && ` · ${vedette.cadre}`}
-              </span>
+              <span class="mono">{typo(vedette.periode)}</span>
               <h3 class="vedette__titre">{vedette.titre}</h3>
               <p class="chapo">{typo(vedette.texte)}</p>
               <div class="vedette__chiffres">
@@ -111,12 +215,17 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
 
       <div class="filets">
         {
-          liste.map((t) => (
+          liste.map((p) => (
             <div class="travail">
-              <span class="travail__periode mono">{typo(t.periode)}</span>
+              <span class="travail__periode mono">{typo(p.periode)}</span>
               <span class="travail__texte">
-                <h3 class="travail__titre">{t.titre}</h3>
-                <span>{typo(t.texte)}</span>
+                <h3 class="travail__titre">{typo(p.titre)}</h3>
+                <span>{typo(p.texte)}</span>
+                {p.lien && (
+                  <a class="travail__lien" href={p.lien.href} rel={estExterne(p.lien.href) ? 'noopener' : undefined}>
+                    {typo(p.lien.texte)}
+                  </a>
+                )}
               </span>
             </div>
           ))
@@ -149,10 +258,6 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
           )
         }
       </ul>
-      <p class="video">
-        <span class="note__etat mono">en vidéo</span>
-        <span class="video__texte" set:html={enLigne(page.carnet.video)} />
-      </p>
     </div>
   </Ligne>
 
@@ -181,7 +286,7 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
         </div>
       </div>
       <figure class="roadmap__portrait">
-        <img src={buste} alt="Autoportrait au trait de Sylvain" width="500" height="440" loading="lazy" />
+        <Image src={memoji} alt="Sylvain en mémoji : crâne rasé, lunettes fines, barbe, sourire" width={480} loading="lazy" />
       </figure>
     </div>
   </Ligne>
@@ -245,11 +350,51 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
     position: relative;
   }
 
+  /* La photo est posée sur la page : coins arrondis, ombre douce, un peu de travers,
+     et un cadre repassé au stylo derrière. Elle se redresse au survol. */
+  .accroche__cadre {
+    position: relative;
+    transform: rotate(-1.5deg);
+  }
+
+  .accroche__trait {
+    position: absolute;
+    left: -10px;
+    top: -12px;
+    width: calc(100% + 24px);
+    height: calc(100% + 26px);
+    overflow: visible;
+    transform: rotate(2.5deg);
+  }
+
+  .accroche__trait path {
+    fill: none;
+    stroke: var(--stylo);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
   .accroche__photo :global(img) {
+    position: relative;
+    display: block;
     width: 100%;
     height: 360px;
     object-fit: cover;
     object-position: center top;
+    border-radius: 18px;
+    box-shadow:
+      0 1px 2px rgb(22 22 26 / 0.08),
+      0 22px 44px -20px rgb(22 22 26 / 0.5);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .accroche__cadre {
+      transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+    }
+
+    .accroche__cadre:hover {
+      transform: rotate(0deg);
+    }
   }
 
   .accroche__photo figcaption {
@@ -275,6 +420,10 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
     gap: 40px;
   }
 
+  .pile__suite {
+    align-self: flex-start;
+  }
+
   .filets {
     display: flex;
     flex-direction: column;
@@ -284,7 +433,7 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
     border-top: 1px solid var(--filet);
   }
 
-  /* ----- Travaux ----- */
+  /* ----- Parcours, freelance, projets ----- */
 
   .vedette {
     display: flex;
@@ -350,6 +499,85 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
     color: var(--encre);
   }
 
+  .travail__structure {
+    margin-bottom: 2px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--gris);
+  }
+
+  .travail__lien {
+    align-self: flex-start;
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  /* Missions avec aperçu : cartes côte à côte, l'écran du site en haut */
+  .cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .carte {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--filet);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--papier);
+  }
+
+  .carte__ecran {
+    position: relative;
+    border-bottom: 1px solid var(--filet);
+    background: #f4f4f7;
+  }
+
+  .carte__adresse {
+    display: block;
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--filet);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .carte__ecran :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .carte__note {
+    position: absolute;
+    right: 14px;
+    bottom: -18px;
+    padding: 0 6px;
+    background: var(--papier);
+    font-size: 28px;
+    transform: rotate(-4deg);
+  }
+
+  .carte__texte {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 22px 22px 24px;
+    color: var(--encre-2);
+  }
+
+  .carte__texte .mono {
+    margin-bottom: 4px;
+  }
+
   /* ----- Carnet ----- */
 
   .note {
@@ -380,20 +608,6 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
   }
 
   li.note .note__titre {
-    color: var(--encre-2);
-  }
-
-  .video {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 24px;
-  }
-
-  .video__texte {
-    flex: 1 1 380px;
-    font-size: 18px;
-    line-height: 1.5;
     color: var(--encre-2);
   }
 
@@ -454,11 +668,11 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
   }
 
   .roadmap__portrait {
-    flex: 1 1 240px;
-    max-width: 320px;
+    flex: 0 1 240px;
+    max-width: 240px;
   }
 
-  .roadmap__portrait img {
+  .roadmap__portrait :global(img) {
     width: 100%;
     height: auto;
   }
@@ -567,11 +781,12 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
     }
 
     .travail {
+      gap: 2px 0;
       padding: 16px 0;
     }
 
-    .travail {
-      gap: 2px 0;
+    .carte__texte {
+      padding: 18px 18px 20px;
     }
 
     .travail > .travail__periode,
@@ -590,22 +805,12 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
     }
 
     .note > .note__etat,
-    .note > .note__titre,
-    .video > .note__etat,
-    .video > .video__texte {
+    .note > .note__titre {
       flex: 1 1 100%;
     }
 
     .note__titre {
       font-size: 18px;
-    }
-
-    .video {
-      gap: 2px 0;
-    }
-
-    .video__texte {
-      font-size: 17px;
     }
 
     .roadmap__version {
@@ -636,7 +841,7 @@ const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.d
     }
 
     .roadmap__portrait {
-      max-width: 240px;
+      max-width: 180px;
       margin-left: auto;
     }
   }
