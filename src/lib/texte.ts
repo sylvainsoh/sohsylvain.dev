@@ -46,10 +46,10 @@ export const moisAnnee = (d: Date) => fmtMois.format(d); // déc. 2026
 
 const ordinal = (n: number) => (n === 1 ? '1re' : `${n}e`);
 
-/** « 9.2 » → « 9e année de métier, 2e mise à jour de l'année » */
+/** « 7.2 » → « 7e année depuis mon premier vrai poste, 2e mise à jour de l'année » */
 export function expliquerVersion(version: string): string {
   const [majeure, mineure = '0'] = version.split('.');
-  const maj = `${ordinal(Number(majeure))} année de métier`;
+  const maj = `${ordinal(Number(majeure))} année depuis mon premier vrai poste`;
   const min = Number(mineure);
   return typo(min > 0 ? `${maj}, ${ordinal(min)} mise à jour de l'année` : maj);
 }
@@ -74,5 +74,4 @@ export const cadres: Record<string, string> = {
 export const estExterne = (href: string) => /^https?:/.test(href);
 
 /** Les collections ne gardent pas l'ordre des fichiers : on trie nous-mêmes. */
-export const numeroVersion = (id: string) => Math.max(...(id.match(/\d+/g) ?? ['0']).map(Number));
 export const anneeDebut = (periode: string) => Number(periode.match(/\d{4}/)?.[0] ?? 0);

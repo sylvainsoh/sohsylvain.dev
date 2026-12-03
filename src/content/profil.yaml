@@ -3,8 +3,8 @@ sylvain:
   nom: Sylvain Soh
   titre: Lead Dev – Candidate Experience
   cible: Product Engineer
-  # v9 = 9e année de métier (v1 = 2018) ; .2 = 2e mise à jour notable de l'année
-  version: "9.2"
+  # v7 = 7e année depuis le premier vrai poste (v1 = 2020, Taleen ; avant : v0.x) ; .2 = 2e mise à jour notable de l'année
+  version: "7.2"
   majLe: 2026-12-02
   email: sohsyl20@gmail.com
   telephone: +33 7 74 42 40 84
@@ -21,7 +21,7 @@ sylvain:
     - nom: YouTube
       href: https://www.youtube.com/@shadgramers
   resume: >-
-    Huit ans à livrer des produits utilisés pour de vrai : des sites carrières à plusieurs
+    Près de sept ans à livrer des produits utilisés pour de vrai : des sites carrières à plusieurs
     millions de visites chez Cegid, où je lead l'équipe expérience candidat, un SaaS pour la
     grande distribution mené comme CTO, et SIPA, un jeu de cartes lancé seul et joué 100 000 fois.
     Prochaine étape : Product Engineer.

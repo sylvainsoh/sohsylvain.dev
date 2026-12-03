@@ -25,14 +25,14 @@ accueil:
         cadre: entreprise
         texte: Tech lead de la Team Engage, l'équipe de l'expérience candidat chez Cegid, depuis juillet 2025.
         lien:
-          texte: Voir v8
-          href: /changelog#v8
+          texte: Voir v6
+          href: /changelog#v6
       - type: ajoute
         cadre: benevolat
         texte: Mentor sur les usages de l'IA pour une journée Mini-Entreprise, avec Entreprendre Pour Apprendre.
         source: Cegid Solidaire
       - type: prevu
-        texte: "v10 : un rôle de Product Engineer."
+        texte: "v8 : un rôle de Product Engineer."
         lien:
           texte: La roadmap
           href: "#roadmap"
@@ -59,7 +59,7 @@ accueil:
 
   roadmap:
     marge: Prochaine version
-    version: v10
+    version: v8
     titre: "La prochaine version : Product Engineer."
     texte: >-
       Je cherche une équipe produit où l'ingénieur décide aussi du quoi, pas seulement du

@@ -5,10 +5,13 @@ import Base from '../layouts/Base.astro';
 import Ligne from '../components/Ligne.astro';
 import Entree from '../components/Entree.astro';
 import Entoure from '../components/main/Entoure.astro';
-import { numeroVersion, typo } from '../lib/texte';
+import { anneeDebut, typo } from '../lib/texte';
 
 const profil = (await getEntry('profil', 'sylvain'))!.data;
-const versions = (await getCollection('changelog')).sort((a, b) => numeroVersion(b.id) - numeroVersion(a.id));
+// Rangées par année, la plus récente en haut (v0.3 = 2019 passe sous v1 = 2020).
+const versions = (await getCollection('changelog')).sort(
+  (a, b) => anneeDebut(b.data.periode) - anneeDebut(a.data.periode),
+);
 
 const mineure = profil.version.split('.')[1] ?? '0';
 const rang = ['', 'première', 'deuxième', 'troisième', 'quatrième', 'cinquième'][Number(mineure)] ?? `${mineure}e`;
@@ -23,7 +26,7 @@ function decouper(titre: string, entoure?: string) {
 
 <Base
   titre={`Changelog, ${profil.nom}`}
-  description={`Le parcours de ${profil.nom} noté comme un produit : une version par année de métier depuis 2018, ce qui a été ajouté, amélioré, corrigé.`}
+  description={`Le parcours de ${profil.nom} noté comme un produit : une version par année de métier depuis le premier vrai poste, en 2020, ce qui a été ajouté, amélioré, corrigé.`}
 >
   <Ligne haut fin="normal" class="intro">
     <Fragment slot="marge">2015 → {profil.majLe.getFullYear()}</Fragment>
@@ -32,7 +35,7 @@ function decouper(titre: string, entoure?: string) {
       <p class="chapo">
         {
           typo(
-            `Une version par année de métier depuis 2018, notée comme un produit : ce qui a été ajouté, amélioré, corrigé. Le chiffre après le point compte les mises à jour de l'année : v${profil.version}, c'est la ${rang} de ${profil.majLe.getFullYear()}.`,
+            `Une version par année de métier depuis mon premier vrai poste, en 2020, notée comme un produit : ce qui a été ajouté, amélioré, corrigé. Avant, ce sont des v0.x, comme un logiciel avant sa 1.0. Le chiffre après le point compte les mises à jour de l'année : v${profil.version}, c'est la ${rang} de ${profil.majLe.getFullYear()}.`,
           )
         }
       </p>

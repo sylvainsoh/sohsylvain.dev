@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Le « v9.2 » de l'en-tête : un clic explique la numérotation, comme une note glissée dans le cahier.
+// Le « v7.2 » de l'en-tête : un clic explique la numérotation, comme une note glissée dans le cahier.
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = defineProps<{
@@ -52,7 +52,7 @@ onBeforeUnmount(() => {
     </button>
     <span v-if="ouvert" :id="bulleId" class="badge__bulle" role="note">
       <span class="badge__main">{{ props.explication }}</span>
-      <span class="badge__regle">v1 = 2018, mon premier projet. v0, c’était la bêta.</span>
+      <span class="badge__regle">v1 = 2020, mon premier vrai poste. Avant, c’était la v0.</span>
       <a class="badge__lien" :href="props.lienChangelog">Lire le changelog</a>
     </span>
   </span>

@@ -1,9 +1,10 @@
-# Une version par année de métier depuis 2018 (v1). v0 = la bêta, 2015.
+# Une version par année de métier depuis le premier vrai poste : v1 = 2020 (Taleen).
+# Avant 2020, des versions mineures : v0.1 = 2015 (la bêta), v0.2 = 2018, v0.3 = 2019.
 # type : ajoute | ameliore | corrige | retire | prevu
 # cadre : entreprise | freelance | perso | formation | benevolat (d'où vient la ligne)
 # entoure : morceau du titre entouré au stylo ; note : annotation manuscrite.
-- id: v9
-  version: v9
+- id: v7
+  version: v7
   periode: "2026"
   titre: SIPA passe les 100 000 parties
   entrees:
@@ -38,8 +39,8 @@
       cadre: perso
       texte: Ce site devient un cahier de release. Vous êtes ici.
 
-- id: v8
-  version: v8
+- id: v6
+  version: v6
   periode: "2025"
   titre: Lead Developer, Team Engage · Cegid
   entoure: Lead Developer
@@ -52,8 +53,8 @@
       cadre: perso
       texte: Sortie de SIPA sur Android en septembre, puis sur iOS en octobre. Flutter, Dart, Firebase.
 
-- id: v6-7
-  version: v6–7
+- id: v4-5
+  version: v4–5
   periode: 2023 → 2024
   titre: Développeur full stack · Cegid Talent Acquisition
   entrees:
@@ -67,8 +68,8 @@
       cadre: perso
       texte: "« A day in my life as Software Engineer in Paris », ma vidéo la plus vue sur ShaDGramers : 19 000 vues."
 
-- id: v5
-  version: v5
+- id: v3
+  version: v3
   periode: "2022"
   titre: Développeur Magento 2 · Datasolution, en freelance
   entrees:
@@ -76,11 +77,11 @@
       cadre: freelance
       texte: Montée en compétence sur Magento 2, puis modules, API et back-office sur mesure pour des boutiques en ligne.
 
-- id: v3-4
-  version: v3–4
+- id: v1-2
+  version: v1–2
   periode: 2020 → 2022
   titre: CTO et développeur full stack · Taleen
-  note: premier poste en France
+  note: la vraie v1
   entrees:
     - type: ajoute
       cadre: entreprise
@@ -98,8 +99,8 @@
       cadre: perso
       texte: "[ShaDGramers](https://www.youtube.com/@shadgramers), ma chaîne YouTube : actu tech, smartphones et métier de développeur. 38 vidéos, 600 abonnés."
 
-- id: v2
-  version: v2
+- id: v0-3
+  version: v0.3
   periode: "2019"
   titre: Développeur web (stage) · CNCT, Lomé
   entrees:
@@ -111,8 +112,8 @@
       cadre: entreprise
       texte: Support utilisateur et maintenance de niveau 1.
 
-- id: v1
-  version: v1
+- id: v0-2
+  version: v0.2
   periode: "2018"
   titre: All Buy Express · stage chez SIMS Technologie, Lomé
   entrees:
@@ -129,8 +130,8 @@
       cadre: formation
       texte: Licence en génie logiciel, Institut Africain d'Informatique, mémoire avec mention très bien.
 
-- id: v0
-  version: v0
+- id: v0-1
+  version: v0.1
   periode: "2015"
   titre: La bêta
   note: tout a commencé là

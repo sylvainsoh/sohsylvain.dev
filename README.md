@@ -1,6 +1,7 @@
-# sohsylvain.dev — v9
+# sohsylvain.dev — v7
 
-Mon site, tenu comme un cahier de release : une version par année de métier depuis 2018.
+Mon site, tenu comme un cahier de release : une version par année de métier depuis mon premier
+vrai poste (v1 = 2020) ; avant, des versions mineures v0.x.
 Astro pour les pages, Vue pour les quelques îlots interactifs, et une seule source de
 contenu qui nourrit le site **et** le CV.
 
@@ -22,12 +23,14 @@ Tout le texte vit dans `src/content/`, jamais dans les composants :
 
 | Fichier | Sert à |
 | --- | --- |
-| `profil.yaml` | identité, contact, liens, **version courante** (`9.2`) et date de mise à jour, résumé et outils du CV |
+| `profil.yaml` | identité, contact, liens, **version courante** (`7.2`) et date de mise à jour, résumé et outils du CV |
 | `accueil.yaml` | textes de l'accueil : accroche, notes de version, roadmap |
-| `changelog.yaml` | une entrée par version (v0 → v9) : `ajoute`, `ameliore`, `corrige`, `retire`, `prevu` |
-| `parcours.yaml` | expériences et formations du CV |
-| `travaux.yaml` | projets (accueil et CV), captures de SIPA |
-| `carnet/*.md` | notes du carnet ; `brouillon: true` = listée mais pas publiée |
+| `changelog.yaml` | une entrée par version (v0.1 → v7), rangées par année : `ajoute`, `ameliore`, `corrige`, `retire`, `prevu` |
+| `parcours.yaml` | expériences (entreprise, freelance) et formations du CV |
+| `projets.yaml` | projets perso (accueil et CV), captures de SIPA |
+| `etudes.yaml` | études de cas (`/sipa`, `/cegid`) : constat, décision, résultat, croquis |
+| `apropos.yaml` | page À propos : voyages, setup |
+| `carnet/*.md` | articles du carnet ; `brouillon: true` = caché, `brouillon: false` + `date` = publié |
 
 Les liens s'écrivent `[texte](url)`. La typographie française (apostrophes, espaces fines
 avant `: ; ! ?`, nombres) est appliquée automatiquement.
