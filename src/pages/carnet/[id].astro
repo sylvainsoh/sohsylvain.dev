@@ -14,7 +14,7 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 ---
 
-<Base titre={`${note.data.titre}, Sylvain Soh`} description={note.data.resume}>
+<Base titre={`${typo(note.data.titre)}, Sylvain Soh`} description={note.data.resume && typo(note.data.resume)}>
   <Ligne as="article" haut fin="grand">
     <Fragment slot="marge">
       <span>Carnet</span>

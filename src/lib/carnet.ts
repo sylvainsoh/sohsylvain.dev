@@ -1,13 +1,13 @@
 import { getCollection } from 'astro:content';
 
 // Le carnet réunit les études de cas (etudes.yaml, une page à la racine : /sipa)
-// et les notes publiées (src/content/carnet/*.md, sous /carnet/). Les brouillons restent cachés.
+// et les articles publiés (src/content/carnet/*.md, sous /carnet/). Les brouillons restent cachés.
 export interface EntreeCarnet {
   href: string;
   titre: string;
   resume?: string;
   date?: Date;
-  genre: 'Étude de cas' | 'Note';
+  genre: 'Étude de cas' | 'Article';
 }
 
 export async function entreesCarnet(): Promise<EntreeCarnet[]> {
@@ -26,7 +26,7 @@ export async function entreesCarnet(): Promise<EntreeCarnet[]> {
       titre: n.data.titre,
       resume: n.data.resume,
       date: n.data.date,
-      genre: 'Note',
+      genre: 'Article',
     }),
   );
   // Le plus récent d'abord ; une entrée sans date passe à la fin.
