@@ -1,6 +1,8 @@
 ---
 // Trois vrais écrans de l'app, la table de jeu au centre avec Wiyao entouré au stylo.
-import { Image } from 'astro:assets';
+// Si l'écran du centre a une vidéo, elle tourne en boucle tant qu'elle est à l'écran ;
+// les écrans de côté s'inclinent en 3D avec le pointeur.
+import { Image, getImage } from 'astro:assets';
 import Fleche from './main/Fleche.astro';
 import { capture } from '../lib/images';
 import { typo } from '../lib/texte';
@@ -12,6 +14,7 @@ interface Props {
 
 const { captures, annotation } = Astro.props;
 const [gauche, centre, droite] = captures;
+const affiche = centre?.video ? await getImage({ src: capture(centre.fichier), width: 390, format: 'webp' }) : undefined;
 ---
 
 <figure class="vitrine">
@@ -25,8 +28,31 @@ const [gauche, centre, droite] = captures;
   {
     centre && (
       <div class="vitrine__ecran vitrine__ecran--centre">
-        <Image src={capture(centre.fichier)} alt={typo(centre.alt)} widths={[200, 400]} sizes="(max-width: 760px) 44vw, 200px" />
-        <svg class="vitrine__cercle trace trace--vue" viewBox="0 0 96 70" preserveAspectRatio="none" aria-hidden="true">
+        {centre.video && affiche ? (
+          <>
+            <video
+              class="vitrine__video"
+              src={centre.video}
+              poster={affiche.src}
+              width="390"
+              height="844"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label={typo(centre.alt)}
+            />
+            <button class="vitrine__lecture" type="button" aria-label="Mettre la vidéo en pause" hidden>
+              <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false">
+                <path class="vitrine__icone-pause" d="M4 3h3v10H4zM9 3h3v10H9z" />
+                <path class="vitrine__icone-lecture" d="M4 2.5v11L13 8z" />
+              </svg>
+            </button>
+          </>
+        ) : (
+          <Image src={capture(centre.fichier)} alt={typo(centre.alt)} widths={[200, 400]} sizes="(max-width: 760px) 44vw, 200px" />
+        )}
+        <svg class:list={['vitrine__cercle trace trace--vue', { 'vitrine__cercle--video': centre.video }]} viewBox="0 0 96 70" preserveAspectRatio="none" aria-hidden="true">
           <path
             d="M14 40 C10 22 30 9 52 8 C76 7 92 20 90 36 C88 52 70 62 48 62 C26 62 10 52 12 36 C13 28 20 20 30 15"
             vector-effect="non-scaling-stroke"
@@ -53,14 +79,66 @@ const [gauche, centre, droite] = captures;
   }
 </figure>
 
+<script>
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // La partie filmée : lue quand elle est à l'écran, jamais si le mouvement est réduit.
+  document.querySelectorAll<HTMLElement>('.vitrine__ecran--centre').forEach((ecran) => {
+    const video = ecran.querySelector('video');
+    const bouton = ecran.querySelector<HTMLButtonElement>('.vitrine__lecture');
+    if (!video || !bouton || calme.matches) return;
+
+    let arretee = false; // mise en pause par le visiteur : on ne relance pas toute seule
+    const etat = () => {
+      const enPause = video.paused;
+      bouton.classList.toggle('vitrine__lecture--pause', enPause);
+      bouton.setAttribute('aria-label', enPause ? 'Lire la vidéo' : 'Mettre la vidéo en pause');
+    };
+    video.addEventListener('play', etat);
+    video.addEventListener('pause', etat);
+    bouton.hidden = false;
+    etat();
+    bouton.addEventListener('click', () => {
+      arretee = !video.paused;
+      if (arretee) video.pause();
+      else video.play().catch(() => {});
+    });
+    new IntersectionObserver(
+      ([vu]) => {
+        if (vu.isIntersecting && !arretee) video.play().catch(() => {});
+        else if (!vu.isIntersecting) video.pause();
+      },
+      { threshold: 0.35 },
+    ).observe(video);
+  });
+
+  // Les écrans suivent le pointeur : -1 à 1 sur chaque axe, appliqué en CSS.
+  const pointeurFin = window.matchMedia('(hover: hover) and (pointer: fine)');
+  document.querySelectorAll<HTMLElement>('.vitrine').forEach((vitrine) => {
+    if (calme.matches || !pointeurFin.matches) return;
+    vitrine.addEventListener('pointermove', (e) => {
+      const r = vitrine.getBoundingClientRect();
+      vitrine.style.setProperty('--px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+      vitrine.style.setProperty('--py', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+    });
+    vitrine.addEventListener('pointerleave', () => {
+      vitrine.style.setProperty('--px', '0');
+      vitrine.style.setProperty('--py', '0');
+    });
+  });
+</script>
+
 <style>
   .vitrine {
+    --px: 0;
+    --py: 0;
     position: relative;
     display: flex;
     justify-content: center;
     align-items: flex-start;
     gap: 14px;
     padding-top: 64px;
+    perspective: 1100px;
   }
 
   .vitrine__ecran {
@@ -68,11 +146,79 @@ const [gauche, centre, droite] = captures;
     position: relative;
   }
 
-  .vitrine__ecran :global(img) {
+  .vitrine__ecran :global(img),
+  .vitrine__video {
+    display: block;
     width: 100%;
     height: auto;
     border-radius: 14px;
     box-shadow: 0 1px 0 var(--filet);
+    background: #201d1d;
+  }
+
+  /* Mouvement autorisé : les écrans de côté se tournent vers la table et suivent le pointeur. */
+  @media (prefers-reduced-motion: no-preference) {
+    .vitrine__ecran {
+      transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .vitrine__ecran :global(img),
+    .vitrine__video {
+      box-shadow:
+        0 1px 0 var(--filet),
+        0 24px 40px -24px rgb(32 29 29 / 0.55);
+    }
+
+    .vitrine__ecran--gauche {
+      transform: rotateY(calc(16deg + var(--px) * 10deg)) rotateX(calc(var(--py) * -6deg));
+    }
+
+    .vitrine__ecran--centre {
+      transform: rotateY(calc(var(--px) * 5deg)) rotateX(calc(var(--py) * -4deg)) translateZ(20px);
+    }
+
+    .vitrine__ecran--droite {
+      transform: rotateY(calc(-16deg + var(--px) * 10deg)) rotateX(calc(var(--py) * -6deg));
+    }
+  }
+
+  .vitrine__lecture {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid rgb(226 166 85 / 0.45);
+    border-radius: 50%;
+    background: rgb(32 29 29 / 0.72);
+    color: #e2a655;
+    cursor: pointer;
+  }
+
+  .vitrine__lecture[hidden] {
+    display: none;
+  }
+
+  .vitrine__lecture:focus-visible {
+    outline: 2px solid var(--stylo);
+    outline-offset: 2px;
+  }
+
+  .vitrine__lecture path {
+    fill: currentColor;
+  }
+
+  .vitrine__icone-lecture,
+  .vitrine__lecture--pause .vitrine__icone-pause {
+    display: none;
+  }
+
+  .vitrine__lecture--pause .vitrine__icone-lecture {
+    display: inline;
   }
 
   .vitrine__ecran--gauche {
@@ -93,6 +239,11 @@ const [gauche, centre, droite] = captures;
     translate: -50% -50%;
     overflow: visible;
     pointer-events: none;
+  }
+
+  /* Sur la vidéo, sans barre d'état, Wiyao est plus haut. */
+  .vitrine__cercle--video {
+    top: 23%;
   }
 
   .vitrine__cercle path {

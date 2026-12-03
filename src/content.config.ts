@@ -113,9 +113,11 @@ const projets = defineCollection({
     etude: lien.optional(), // l'étude de cas, sur ce site
     accueil: z.enum(['vedette', 'liste', 'non']).default('liste'),
     captures: z
-      .array(z.object({ fichier: z.string(), alt: z.string() }))
+      .array(z.object({ fichier: z.string(), alt: z.string(), video: z.string().optional() }))
       .default([]),
     annotation: z.string().optional(),
+    // une main de cinq cartes, distribuée sur la page ; la dernière est mise en avant
+    donne: z.object({ main: z.array(z.string()).min(1).max(7), alt: z.string(), note: z.string() }).optional(),
   }),
 });
 

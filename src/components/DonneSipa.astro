@@ -1,0 +1,231 @@
+---
+// Une main de SIPA, dessinée comme dans l'app (sipa_card.dart) : face beige au liseré or,
+// valeur et couleur dans les coins, dos sombre à l'initiale de Wiyao.
+// Quand elle arrive à l'écran, les cartes partent du paquet, se posent en éventail et se
+// retournent une à une ; la dernière (le 7) se lève, et la note s'écrit.
+import { typo } from '../lib/texte';
+
+interface Props {
+  main: string[];
+  alt: string;
+  note: string;
+}
+
+const { main, alt, note } = Astro.props;
+const cartes = main.map((c) => {
+  const couleur = c.slice(-1);
+  return { valeur: c.slice(0, -1), couleur, rouge: couleur === '♥' || couleur === '♦' };
+});
+---
+
+<figure class="donne">
+  <div class="donne__main" role="img" aria-label={typo(alt)}>
+    {
+      cartes.map((c) => (
+        <span class="carte-sipa">
+          <span class:list={['carte-sipa__face', { 'carte-sipa__face--rouge': c.rouge }]}>
+            <span class="carte-sipa__coin">
+              {c.valeur}
+              <small>{c.couleur}</small>
+            </span>
+            <span class="carte-sipa__centre">{c.couleur}</span>
+            <span class="carte-sipa__coin carte-sipa__coin--bas">
+              {c.valeur}
+              <small>{c.couleur}</small>
+            </span>
+          </span>
+          <span class="carte-sipa__dos">W</span>
+        </span>
+      ))
+    }
+  </div>
+  <figcaption class="donne__note main">{typo(note)}</figcaption>
+</figure>
+
+<script>
+  // Sans JavaScript ou avec le mouvement réduit, la main est déjà posée, face visible.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('.donne').forEach((donne) => {
+      donne.classList.add('donne--paquet');
+      new IntersectionObserver(
+        ([vu], obs) => {
+          if (!vu.isIntersecting) return;
+          donne.classList.add('donne--jouee');
+          obs.disconnect();
+          // une fois la main posée, le survol répond tout de suite
+          setTimeout(() => donne.classList.add('donne--posee'), 2600);
+        },
+        { threshold: 0.6 },
+      ).observe(donne);
+    });
+  }
+</script>
+
+<style>
+  .donne {
+    --l: 64px; /* largeur d'une carte */
+    --pas: 42px; /* écart entre deux cartes de l'éventail */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 4px 18px;
+    margin: 8px 0 0;
+  }
+
+  .donne__main {
+    position: relative;
+    flex: 0 0 auto;
+    width: calc(var(--l) + 4 * var(--pas));
+    height: 112px;
+    margin: 0 26px 0 16px; /* l'éventail déborde des deux côtés en tournant, et le 7 se lève */
+    perspective: 800px;
+  }
+
+  .carte-sipa {
+    --i: 0;
+    --angle: 0deg;
+    --creux: 0px;
+    position: absolute;
+    left: calc(var(--i) * var(--pas));
+    bottom: 0;
+    width: var(--l);
+    height: calc(var(--l) * 100 / 70);
+    transform-style: preserve-3d;
+    transform-origin: 50% 120%;
+    rotate: var(--angle);
+    translate: 0 var(--creux);
+  }
+
+  /* L'éventail : chaque carte un peu plus tournée, celles du bord un peu plus basses. */
+  .carte-sipa:nth-child(1) { --i: 0; --angle: -12deg; --creux: 8px; }
+  .carte-sipa:nth-child(2) { --i: 1; --angle: -6deg; --creux: 2px; }
+  .carte-sipa:nth-child(3) { --i: 2; --angle: 0deg; --creux: 0px; }
+  .carte-sipa:nth-child(4) { --i: 3; --angle: 6deg; --creux: 2px; }
+  .carte-sipa:nth-child(5) { --i: 4; --angle: 12deg; --creux: 8px; }
+  .carte-sipa:nth-child(6) { --i: 5; --angle: 18deg; --creux: 16px; }
+  .carte-sipa:nth-child(7) { --i: 6; --angle: 24deg; --creux: 26px; }
+
+  .carte-sipa__face,
+  .carte-sipa__dos {
+    position: absolute;
+    inset: 0;
+    border: 2px solid #e2a655;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    box-shadow: 0 4px 8px rgb(0 0 0 / 0.18);
+  }
+
+  .carte-sipa__face {
+    background: #f2e6c9;
+    color: #2e2e2e;
+    font-weight: 700;
+  }
+
+  .carte-sipa__face--rouge {
+    color: #d84a4a;
+  }
+
+  .carte-sipa__coin {
+    position: absolute;
+    left: 6px;
+    top: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 14px;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .carte-sipa__coin small {
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .carte-sipa__coin--bas {
+    left: auto;
+    top: auto;
+    right: 6px;
+    bottom: 4px;
+    rotate: 180deg;
+  }
+
+  .carte-sipa__centre {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .carte-sipa__dos {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #3b2c37, #201d1d);
+    color: #e2a655;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    transform: rotateY(180deg);
+  }
+
+  .donne__note {
+    flex: 1 1 160px;
+    max-width: 220px;
+    margin: 0 0 6px;
+    font-size: 24px;
+    line-height: 1.05;
+    color: var(--stylo);
+    transform: rotate(-3deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .carte-sipa {
+      transition:
+        transform 0.7s cubic-bezier(0.2, 0.75, 0.25, 1),
+        rotate 0.6s cubic-bezier(0.2, 0.75, 0.25, 1),
+        translate 0.35s cubic-bezier(0.2, 0.75, 0.25, 1);
+      transition-delay: calc(var(--i) * 0.16s);
+    }
+
+    /* Le paquet : toutes les cartes empilées au centre, un peu plus haut, dos visible. */
+    .donne--paquet .carte-sipa {
+      transform: translate3d(calc((2 - var(--i)) * var(--pas)), -34px, 0) rotateY(180deg);
+      rotate: 0deg;
+    }
+
+    .donne--paquet .donne__note {
+      clip-path: inset(-40% 100% -40% -10%);
+    }
+
+    .donne--jouee .carte-sipa {
+      transform: none;
+      rotate: var(--angle);
+    }
+
+    /* Le 7 se fait attendre, puis se lève. */
+    .donne--jouee .carte-sipa:last-child {
+      transition-delay: 1.15s, 1.15s, 0s;
+      animation: lever 0.5s cubic-bezier(0.3, 0.7, 0.3, 1) 1.9s both;
+    }
+
+    .donne--jouee .donne__note {
+      animation: tracer 0.9s cubic-bezier(0.5, 0.1, 0.3, 1) 2.2s both;
+    }
+
+    .donne--posee .carte-sipa {
+      transition-delay: 0s;
+    }
+
+    .donne--posee .carte-sipa:hover {
+      translate: 0 calc(var(--creux) - 14px);
+    }
+  }
+
+  @keyframes lever {
+    to {
+      translate: 0 calc(var(--creux) - 12px);
+    }
+  }
+</style>

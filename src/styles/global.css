@@ -203,3 +203,44 @@ a:hover {
     clip-path: inset(-40% -10% -40% -10%);
   }
 }
+
+/* ---------- D'une page à l'autre ---------- */
+/* La nouvelle page arrive opaque et glisse en place par-dessus l'ancienne : à aucun moment
+   l'écran n'est vide ni les deux pages mêlées. L'en-tête ne bouge pas.
+   Navigateurs sans View Transitions : la page change simplement. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .entete {
+    view-transition-name: entete;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  /* dessous : ne se voit que dans la mince bande que la nouvelle page découvre en montant */
+  ::view-transition-old(root) {
+    animation: page-sort 0.2s ease-out both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-entre 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes page-sort {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-entre {
+  from {
+    translate: 0 28px;
+  }
+}

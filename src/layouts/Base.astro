@@ -83,8 +83,55 @@ const personne = {
         </slot>
         <span>Fait avec Astro et Vue.js</span>
       </div>
+      <!-- fin de page : un double trait au stylo en travers de la marge, comme on clôt une page de cahier -->
+      <svg class="pied__fin" data-vu viewBox="0 0 44 16" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M2 5 C15 3 29 6 42 3.5"></path>
+        <path pathLength="1" d="M4 12 C17 10 30 12.5 41 10.5"></path>
+      </svg>
     </Ligne>
     <RetourHaut />
+
+    <script>
+      // Les animations au défilement ne se préparent que si JavaScript tourne et que le mouvement
+      // est autorisé : sinon tout est déjà en place.
+      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('anime');
+
+        // [data-vu] reçoit .vu la première fois qu'il est bien à l'écran.
+        const vigie = new IntersectionObserver(
+          (vus) =>
+            vus.forEach((v) => {
+              if (!v.isIntersecting) return;
+              v.target.classList.add('vu');
+              vigie.unobserve(v.target);
+            }),
+          { threshold: 0.4 },
+        );
+        document.querySelectorAll('[data-vu]').forEach((el) => vigie.observe(el));
+
+        // Un lien vers une autre partie de la même page (menu, « remonter ») fait le même fondu
+        // qu'un changement de page, au lieu de défiler longtemps.
+        if ('startViewTransition' in document) {
+          document.addEventListener('click', (e) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const lien = (e.target as Element).closest?.<HTMLAnchorElement>('a[href*="#"]');
+            if (!lien) return;
+            const url = new URL(lien.href);
+            if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+            const cible = url.hash === '#top' ? null : document.getElementById(decodeURIComponent(url.hash.slice(1)));
+            if (url.hash !== '#top' && !cible) return;
+            const y = cible ? cible.getBoundingClientRect().top + window.scrollY : 0;
+            if (Math.abs(y - window.scrollY) < window.innerHeight) return; // tout près : on laisse défiler
+            e.preventDefault();
+            document.startViewTransition(() => {
+              history.pushState(null, '', url.hash);
+              if (cible) cible.scrollIntoView({ block: 'start', behavior: 'instant' });
+              else window.scrollTo({ top: 0, behavior: 'instant' });
+            });
+          });
+        }
+      }
+    </script>
   </body>
 </html>
 
@@ -102,6 +149,54 @@ const personne = {
 
   .evitement:focus {
     top: 12px;
+  }
+
+  /* Le double trait de fin, en travers de la marge rouge, tout en bas de la page. */
+  .pied :global(.ligne__corps) {
+    position: relative;
+  }
+
+  .pied__fin {
+    position: absolute;
+    left: -23px;
+    bottom: 14px;
+    width: 44px;
+    height: 16px;
+    overflow: visible;
+  }
+
+  .pied__fin path {
+    fill: none;
+    stroke: var(--stylo);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  @media (max-width: 760px) {
+    .pied__fin {
+      left: -45px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pied__fin path {
+      stroke-dasharray: 1 2;
+    }
+
+    .pied__fin.vu path {
+      transition:
+        stroke-dashoffset 0.35s cubic-bezier(0.45, 0, 0.4, 1) 0.2s,
+        visibility 0s linear 0.2s;
+    }
+
+    .pied__fin.vu path + path {
+      transition-delay: 0.6s;
+    }
+
+    :global(.anime) .pied__fin:not(.vu) path {
+      stroke-dashoffset: 1;
+      visibility: hidden;
+    }
   }
 
   .pied__liens {

@@ -25,11 +25,18 @@
   captures:
     - fichier: sipa-accueil.jpg
       alt: "SIPA : l'écran d'accueil"
-    - fichier: sipa-table.jpg
-      alt: "SIPA : une partie contre Wiyao"
+    # video : un fichier de public/, en boucle et sans le son ; « fichier » sert d'affiche (sa première image).
+    - fichier: sipa-partie.jpg
+      alt: "SIPA : une manche contre Wiyao, de la donne au dernier pli"
+      video: /videos/sipa-partie.mp4
     - fichier: sipa-tournois.jpg
       alt: "SIPA : les tournois"
   annotation: Wiyao, l'IA à battre
+  # La donne : cartes « valeur + couleur » (K, Q, J, 10, 9, 8, 7 et ♠ ♥ ♦ ♣), comme dans l'app.
+  donne:
+    main: [K♦, 10♣, 9♥, Q♠, 7♠]
+    alt: "Une main de SIPA : roi de carreau, 10 de trèfle, 9 de cœur, dame de pique et 7 de pique"
+    note: le 7 qui prend le dernier pli compte double
 
 - id: shadgramers
   ordre: 2
