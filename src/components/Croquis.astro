@@ -2,7 +2,7 @@
 // Les croquis au stylo des études de cas : des allures, sans échelle ni chiffre.
 // L'écriture à la main n'a pas de lettres accentuées : choisir des mots qui s'en passent.
 interface Props {
-  forme: 'pic' | 'vide' | 'serveur';
+  forme: 'pic' | 'vide' | 'serveur' | 'livrer' | 'savoir' | 'suivi';
 }
 const { forme } = Astro.props;
 
@@ -10,7 +10,22 @@ const descriptions = {
   pic: 'Croquis sans échelle : les inscriptions, plates, montent d’un coup pendant la campagne puis retombent en trois semaines.',
   vide: 'Croquis : en haut, des joueurs dispersés dans la soirée, chacun à son heure ; en bas, les mêmes joueurs réunis au même moment, au rendez-vous.',
   serveur: 'Croquis : avant, deux téléphones écrivent chacun dans Firestore ; après, ils passent par un serveur qui arbitre et qui range les données dans Postgres.',
+  livrer: 'Croquis : avant, deux grosses livraisons espacées sans rythme ; maintenant, une petite livraison presque chaque jour.',
+  savoir: 'Croquis : avant, trois parties du code ne tiennent qu’à une seule personne ; maintenant, chaque partie est connue de deux personnes.',
+  suivi: 'Croquis : deux personnes face à face qui se parlent en one-to-one, et des rendez-vous qui reviennent à intervalles réguliers.',
 };
+
+// Les petites livraisons de tous les jours, avec un trou pour chaque week-end.
+const quotidiennes = Array.from({ length: 15 }, (_, i) => i).filter((i) => i % 6 !== 5);
+const parties = [229, 279, 329];
+const liens = [
+  [229, 226],
+  [229, 279],
+  [279, 226],
+  [279, 334],
+  [329, 279],
+  [329, 334],
+];
 
 const eparpilles = [34, 92, 128, 196, 246, 304, 352];
 const reunis = [
@@ -74,6 +89,66 @@ const reunis = [
         <text x="322" y="92" text-anchor="middle">il arbitre</text>
         <path d="M322 168 C323 184 321 198 322 208 M315 200 L322 210 L329 200" />
         <text x="322" y="236" text-anchor="middle">Postgres</text>
+      </g>
+    )
+  }
+  {
+    forme === 'livrer' && (
+      <g>
+        <text x="16" y="34">avant</text>
+        <rect class="plein" x="44" y="64" width="74" height="38" rx="4" />
+        <rect class="plein" x="232" y="60" width="96" height="42" rx="4" />
+        <path class="axe" d="M18 104 C130 107 270 102 386 105" />
+        <text x="16" y="164">maintenant</text>
+        <text x="386" y="164" text-anchor="end">presque chaque jour</text>
+        {quotidiennes.map((i) => (
+          <rect class="plein" x={24 + i * 24} y={212 - (i % 2) * 2} width="12" height="22" rx="3" />
+        ))}
+        <path class="axe" d="M18 236 C130 239 270 234 386 237" />
+      </g>
+    )
+  }
+  {
+    forme === 'savoir' && (
+      <g>
+        <text x="16" y="34">avant</text>
+        {[24, 74, 124].map((x) => (
+          <rect x={x} y="62" width="30" height="20" rx="3" />
+        ))}
+        <path d="M39 86 C50 120 70 150 82 165 M89 86 C88 115 90 140 89 162 M139 86 C128 120 108 150 96 165" />
+        <circle class="plein" cx="89" cy="178" r="14" />
+        <circle cx="34" cy="204" r="11" />
+        <circle cx="144" cy="204" r="11" />
+        <text x="89" y="246" text-anchor="middle">un seul</text>
+        <path class="fin" d="M190 40 C192 100 188 170 191 244" />
+        <text x="210" y="34">maintenant</text>
+        {parties.map((x) => (
+          <rect x={x - 15} y="62" width="30" height="20" rx="3" />
+        ))}
+        {liens.map(([de, vers]) => (
+          <path d={`M${de} 86 C${de} 120 ${vers} 140 ${vers} ${vers === 279 ? 192 : 172}`} />
+        ))}
+        <circle class="plein" cx="226" cy="186" r="12" />
+        <circle class="plein" cx="279" cy="206" r="12" />
+        <circle class="plein" cx="334" cy="186" r="12" />
+        <text x="279" y="250" text-anchor="middle">partage</text>
+      </g>
+    )
+  }
+  {
+    forme === 'suivi' && (
+      <g>
+        <text x="200" y="34" text-anchor="middle">one-to-one</text>
+        <circle cx="96" cy="100" r="20" />
+        <path d="M60 156 C64 130 128 130 132 156" />
+        <circle cx="304" cy="100" r="20" />
+        <path d="M268 156 C272 130 336 130 340 156" />
+        <path class="plein" d="M162 70 C162 60 238 60 238 70 L238 94 C238 102 230 104 218 104 L206 116 L206 104 C176 104 162 102 162 94 Z" />
+        <path d="M176 78 L224 78 M176 90 L212 90" />
+        <path class="axe" d="M18 222 C130 225 270 220 386 223" />
+        {[48, 112, 176, 240, 304, 368].map((x) => (
+          <circle class="plein" cx={x} cy="222" r="6" />
+        ))}
       </g>
     )
   }

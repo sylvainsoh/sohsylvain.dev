@@ -1,0 +1,181 @@
+---
+// Le corps d'une étude de cas : intro et faits, le départ, les histoires
+// (constat, décision, résultat, croquis), puis la leçon.
+// Le visuel du départ, facultatif, se passe dans le slot « visuel ».
+import type { CollectionEntry } from 'astro:content';
+
+import Croquis from './Croquis.astro';
+import Ligne from './Ligne.astro';
+import { estExterne, typo } from '../lib/texte';
+
+interface Props {
+  page: CollectionEntry<'etudes'>['data'];
+}
+const { page } = Astro.props;
+const avecVisuel = Astro.slots.has('visuel');
+---
+
+<Ligne haut>
+  <Fragment slot="marge">{page.marge}</Fragment>
+  <div class="pile">
+    <h1 class="titre">{typo(page.titre)}</h1>
+    <p class="chapo">{typo(page.chapo)}</p>
+    <dl class="faits">
+      {
+        page.faits.map((f) => (
+          <div>
+            <dt class="mono">{typo(f.nom)}</dt>
+            <dd>{typo(f.valeur)}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</Ligne>
+
+<Ligne aria-labelledby="titre-depart">
+  <Fragment slot="marge">{page.depart.marge}</Fragment>
+  <div class:list={[avecVisuel ? 'deux deux--haut' : 'pile']}>
+    <div class="pile">
+      <h2 id="titre-depart" class="h2">{typo(page.depart.titre)}</h2>
+      {page.depart.textes.map((t) => <p>{typo(t)}</p>)}
+    </div>
+    <slot name="visuel" />
+  </div>
+</Ligne>
+
+{
+  page.histoires.map((h) => (
+    <Ligne id={h.id} aria-labelledby={`titre-${h.id}`}>
+      <Fragment slot="marge">{h.marge}</Fragment>
+      <div class="deux">
+        <div class="pile">
+          <h2 id={`titre-${h.id}`} class="h2">
+            {typo(h.titre)}
+          </h2>
+          <dl class="recit">
+            {[
+              ['Constat', h.constat],
+              ['Décision', h.decision],
+              ['Résultat', h.resultat],
+            ].map(([nom, texte]) => (
+              <div>
+                <dt class="mono">{nom}</dt>
+                <dd>{typo(texte)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <Croquis forme={h.croquis} />
+      </div>
+    </Ligne>
+  ))
+}
+
+<Ligne fin="grand" aria-labelledby="titre-lecon">
+  <Fragment slot="marge">{page.lecon.marge}</Fragment>
+  <div class="pile">
+    <h2 id="titre-lecon" class="h2">{typo(page.lecon.titre)}</h2>
+    <p class="chapo">{typo(page.lecon.texte)}</p>
+    <div class="liens">
+      {
+        page.lecon.liens.map((l) => (
+          <a class="lien-fort" href={l.href} rel={estExterne(l.href) ? 'noopener' : undefined}>
+            {typo(l.texte)}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Ligne>
+
+<style>
+  .pile {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .pile > p {
+    max-width: 640px;
+  }
+
+  .titre {
+    font-size: clamp(2.125rem, 1.2rem + 3.2vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.034em;
+  }
+
+  .deux {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    gap: 32px 56px;
+    align-items: center;
+  }
+
+  .deux--haut {
+    align-items: start;
+  }
+
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  .faits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+    margin-top: 16px;
+    max-width: 860px;
+    border-top: 1px solid var(--filet);
+  }
+
+  .faits > div {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--filet);
+  }
+
+  .recit {
+    border-top: 1px solid var(--filet);
+  }
+
+  .recit > div {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    padding: 16px 0;
+    border-bottom: 1px solid var(--filet);
+  }
+
+  .recit dt {
+    padding-top: 4px;
+  }
+
+  .recit dd {
+    color: var(--encre-2);
+  }
+
+  .liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+
+  @media (max-width: 1023px) {
+    .deux {
+      grid-template-columns: minmax(0, 640px);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .faits {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .recit > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+  }
+</style>

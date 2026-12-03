@@ -1,6 +1,7 @@
 # Études de cas. Chaque histoire : un constat, une décision, un résultat, un croquis au stylo.
-# Seul chiffre d'audience public, à la demande de Sylvain : le nombre de parties jouées.
-# croquis : pic | vide | serveur (src/components/Croquis.astro).
+# SIPA : seul chiffre d'audience public, à la demande de Sylvain, le nombre de parties jouées.
+# Cegid : Sylvain y est en poste, donc des ordres de grandeur, pas de chiffres internes.
+# croquis : pic | vide | serveur | livrer | savoir | suivi (src/components/Croquis.astro).
 sipa:
   titre: "SIPA : trouver quelqu'un en face"
   chapo: >-
@@ -83,3 +84,78 @@ sipa:
         href: https://sipa.shadgramers.com
       - texte: Jouer dans le navigateur
         href: https://jouer.sipa.shadgramers.com
+
+cegid:
+  titre: "Team Engage : reprendre une équipe en route"
+  chapo: >-
+    Depuis juillet 2025, je lead la Team Engage chez Cegid Talent Acquisition, l'équipe qui construit
+    les sites carrières et le parcours des candidats. J'ai repris une équipe déjà en place. Voici trois
+    choses que j'ai voulu changer, et ce que j'ai décidé.
+  marge: Étude de cas
+  faits:
+    - nom: Mon rôle
+      valeur: Lead Developer, Team Engage
+    - nom: Depuis
+      valeur: Juillet 2025, chez Cegid depuis 2023
+    - nom: L'équipe
+      valeur: 4 à 6 personnes
+    - nom: Outils
+      valeur: Laravel, Vue.js 3, Redis
+  depart:
+    marge: Le départ
+    titre: Une équipe déjà lancée
+    textes:
+      - >-
+        En juillet 2025, le lead de la Team Engage est parti. Développeur full stack chez Cegid depuis
+        2023, j'ai repris l'équipe avec ses sujets en cours et ses habitudes.
+      - >-
+        Elle fait vivre les sites carrières de clients comme Renault, Decathlon ou Lacoste : plusieurs
+        millions de visites par mois. Une mise en production ratée, des candidats la voient.
+  histoires:
+    - id: livrer
+      marge: Livraison
+      titre: Livrer presque tous les jours
+      croquis: livrer
+      constat: >-
+        Les mises en production arrivaient sans rythme fixe, par gros lots, à des dates qui glissaient.
+      decision: >-
+        Découper les sujets en petits lots, déployer automatiquement, et cacher derrière des feature
+        flags ce qui n'est pas encore prêt côté produit. Avec un outil pour préparer chaque mise en
+        production.
+      resultat: >-
+        On met en production presque tous les jours. Les bugs en production ont nettement baissé : je
+        ne l'ai pas chiffré, mais la différence est claire.
+    - id: savoir
+      marge: Transmission
+      titre: Sortir le savoir des têtes
+      croquis: savoir
+      constat: >-
+        Certaines parties du code ne tenaient qu'à une ou deux personnes. Une absence suffisait à
+        bloquer un sujet.
+      decision: >-
+        Des revues croisées, des sujets confiés exprès à ceux qui ne les connaissent pas, de la
+        documentation, et des vidéos de présentation technique et fonctionnelle, enregistrées une fois,
+        que chaque arrivant suit à son rythme.
+      resultat: >-
+        Un arrivant livre seul en une à deux semaines, contre plus d'un mois avant. Et une absence ne
+        bloque plus l'équipe.
+    - id: suivi
+      marge: Suivi
+      titre: Parler à chacun
+      croquis: suivi
+      constat: >-
+        Le suivi individuel manquait de régularité.
+      decision: >-
+        Des one-to-one réguliers avec chaque membre de l'équipe, et des revues de performance
+        outillées.
+      resultat: >-
+        Les blocages et les tensions remontent plus tôt, avant de peser sur toute l'équipe.
+  lecon:
+    marge: À garder
+    titre: Observer avant de changer
+    texte: >-
+      Si je reprenais une équipe demain, je prendrais d'abord le temps de la regarder travailler :
+      comment elle livre, qui sait quoi, ce qui la freine. Les changements viendraient ensuite.
+    liens:
+      - texte: Tout le parcours
+        href: /changelog

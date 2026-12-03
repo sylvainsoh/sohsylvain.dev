@@ -11,7 +11,10 @@
   periode: 2025 → auj.
   titre: Lead Developer, Team Engage
   structure: Cegid Talent Acquisition
-  texte: "Tech lead de l'équipe en charge de l'expérience candidat : architecture, leadership technique. Laravel, Vue.js 3, Redis."
+  texte: "Tech lead de l'équipe expérience candidat, 4 à 6 personnes, reprise en juillet 2025. Mises en production presque quotidiennes, arrivants autonomes en une à deux semaines au lieu de plus d'un mois. Laravel, Vue.js 3, Redis."
+  lien:
+    texte: L'étude de cas
+    href: /cegid
 
 - id: cegid-fullstack
   type: experience

@@ -1,0 +1,19 @@
+---
+import { getEntry } from 'astro:content';
+
+import Base from '../layouts/Base.astro';
+import Etude from '../components/Etude.astro';
+import { typo } from '../lib/texte';
+
+const profil = (await getEntry('profil', 'sylvain'))!.data;
+const page = (await getEntry('etudes', 'cegid'))!.data;
+---
+
+<Base titre={`${typo(page.titre)}, ${profil.nom}`} description={typo(page.chapo)}>
+  <Etude page={page} />
+
+  <Fragment slot="pied">
+    <a href="/#parcours">Retour au parcours</a>
+    <a href="/sylvain-soh-cv.pdf">Télécharger le CV</a>
+  </Fragment>
+</Base>

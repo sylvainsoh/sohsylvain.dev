@@ -13,6 +13,12 @@
       lien:
         texte: L'étude de cas
         href: /sipa
+    - type: ameliore
+      cadre: entreprise
+      texte: "Team Engage : des mises en production presque chaque jour, et des arrivants autonomes en une à deux semaines au lieu de plus d'un mois."
+      lien:
+        texte: L'étude de cas
+        href: /cegid
     - type: ajoute
       cadre: perso
       texte: SIPA se joue aussi dans le navigateur, depuis novembre. Les parties passent sur mon serveur Dart et Postgres.

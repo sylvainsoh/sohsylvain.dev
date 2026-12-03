@@ -182,7 +182,7 @@ const etudes = defineCollection({
     histoires: z.array(
       section.extend({
         id: z.string(),
-        croquis: z.enum(['pic', 'vide', 'serveur']),
+        croquis: z.enum(['pic', 'vide', 'serveur', 'livrer', 'savoir', 'suivi']),
         constat: z.string(),
         decision: z.string(),
         resultat: z.string(),
