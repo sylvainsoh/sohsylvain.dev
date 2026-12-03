@@ -19,7 +19,7 @@ const profil = (await getEntry('profil', 'sylvain'))!.data;
 
 const {
   titre = `${profil.nom}, ${profil.titre}`,
-  description = `${profil.nom}, ${profil.titre} chez Cegid. Lead dev avec une vision produit, en route vers un rôle de ${profil.cible}.`,
+  description = `${profil.nom}, ${profil.titre} chez Cegid. Je lead l’équipe, je code de bout en bout et je pense produit. En route vers un rôle de ${profil.cible}.`,
 } = Astro.props;
 
 const canonique = new URL(Astro.url.pathname, Astro.site);
@@ -81,7 +81,7 @@ const personne = {
           <a href="/changelog">Changelog complet</a>
           <a href="/sylvain-soh-cv.pdf">Télécharger le CV</a>
         </slot>
-        <span>Fait à la main, avec Astro et Vue</span>
+        <span>Fait avec Astro et Vue.js</span>
       </div>
     </Ligne>
     <RetourHaut />
