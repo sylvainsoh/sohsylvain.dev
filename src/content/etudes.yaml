@@ -4,6 +4,8 @@
 # croquis : pic | vide | serveur | livrer | savoir | suivi (src/components/Croquis.astro).
 sipa:
   titre: "SIPA : trouver quelqu'un en face"
+  resume: Un jeu de cartes lancé seul. Trois problèmes rencontrés, et ce que j'ai décidé.
+  date: 2026-12-02
   chapo: >-
     SIPA met en ligne le Sipa, un jeu de cartes d'Afrique de l'Ouest qui se joue à deux. Je le mène
     seul, de l'idée au support. Voici trois problèmes que j'ai rencontrés et ce que j'ai décidé.
@@ -87,6 +89,8 @@ sipa:
 
 cegid:
   titre: "Team Engage : reprendre une équipe en route"
+  resume: "Reprendre une équipe déjà lancée chez Cegid : livrer, partager le savoir, suivre chacun."
+  date: 2026-12-03
   chapo: >-
     Depuis juillet 2025, je lead la Team Engage chez Cegid Talent Acquisition, l'équipe qui construit
     les sites carrières et le parcours des candidats. J'ai repris une équipe déjà en place. Voici trois

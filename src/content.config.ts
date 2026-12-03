@@ -52,7 +52,7 @@ const accueil = defineCollection({
     parcours: z.object({ marge: z.string(), titre: z.string(), lien: z.string() }),
     freelance: z.object({ marge: z.string(), titre: z.string() }),
     projets: z.object({ marge: z.string(), titre: z.string() }),
-    carnet: z.object({ marge: z.string(), titre: z.string() }),
+    carnet: z.object({ marge: z.string(), titre: z.string(), chapo: z.string(), lien: z.string() }),
     roadmap: z.object({
       marge: z.string(),
       version: z.string(),
@@ -176,6 +176,8 @@ const etudes = defineCollection({
   schema: z.object({
     titre: z.string(),
     chapo: z.string(),
+    resume: z.string(), // une phrase, pour la liste du carnet
+    date: z.coerce.date(), // mise en ligne
     marge: z.string(),
     faits: z.array(z.object({ nom: z.string(), valeur: z.string() })),
     depart: section.extend({ textes: z.array(z.string()) }),

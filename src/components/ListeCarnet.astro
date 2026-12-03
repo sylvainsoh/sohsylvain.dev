@@ -1,0 +1,92 @@
+---
+// La liste du carnet : études de cas et notes, la plus récente en haut.
+import type { EntreeCarnet } from '../lib/carnet';
+import { dateCourte, typo } from '../lib/texte';
+
+interface Props {
+  entrees: EntreeCarnet[];
+  titres?: 'h2' | 'h3';
+}
+const { entrees, titres = 'h3' } = Astro.props;
+const Titre = titres;
+---
+
+<ul class="carnet" role="list">
+  {
+    entrees.map((e) => (
+      <li>
+        <a class="entree" href={e.href}>
+          <span class="entree__quand mono">
+            {e.date && <span>{dateCourte(e.date)}</span>}
+            <span>{e.genre}</span>
+          </span>
+          <span class="entree__texte">
+            <Titre class="entree__titre">{typo(e.titre)}</Titre>
+            {e.resume && <span class="entree__resume">{typo(e.resume)}</span>}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .carnet {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--filet);
+  }
+
+  .entree {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 4px 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--filet);
+    color: var(--encre);
+    text-decoration: none;
+  }
+
+  .entree__quand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 5px;
+  }
+
+  .entree__texte {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .entree__titre {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: normal;
+  }
+
+  .entree:hover .entree__titre {
+    color: var(--stylo);
+  }
+
+  .entree__resume {
+    color: var(--encre-2);
+  }
+
+  @media (max-width: 560px) {
+    .entree {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .entree__quand {
+      flex-direction: row;
+      gap: 12px;
+      padding-top: 0;
+    }
+  }
+</style>

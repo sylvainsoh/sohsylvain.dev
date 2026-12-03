@@ -15,6 +15,8 @@ import memoji from '../assets/photos/memoji.png';
 import signature from '../assets/dessins/signature.svg?url';
 import { anneeDebut, dateCourte, estExterne, typo } from '../lib/texte';
 import { apercu } from '../lib/images';
+import { entreesCarnet } from '../lib/carnet';
+import ListeCarnet from '../components/ListeCarnet.astro';
 
 const profil = (await getEntry('profil', 'sylvain'))!.data;
 const page = (await getEntry('accueil', 'accueil'))!.data;
@@ -34,8 +36,8 @@ const projets = (await getCollection('projets')).map((p) => p.data).sort((a, b) 
 const vedette = projets.find((p) => p.accueil === 'vedette');
 const liste = projets.filter((p) => p.accueil === 'liste');
 
-const carnet = (await getCollection('carnet')).sort((a, b) => a.data.ordre - b.data.ordre);
-const carnetPublie = carnet.some((n) => !n.data.brouillon);
+// Le carnet : les trois entrées les plus récentes, le reste sur /carnet.
+const carnet = (await entreesCarnet()).slice(0, 3);
 ---
 
 <Base>
@@ -240,32 +242,15 @@ const carnetPublie = carnet.some((n) => !n.data.brouillon);
     </div>
   </Ligne>
 
-  <!-- Carnet : affiché à partir de la première note publiée -->
+  <!-- Carnet : études de cas et notes -->
   {
-    carnetPublie && (
+    carnet.length > 0 && (
       <Ligne id="carnet" aria-labelledby="titre-carnet">
         <Fragment slot="marge">{page.carnet.marge}</Fragment>
         <div class="pile">
           <h2 id="titre-carnet" class="h2">{typo(page.carnet.titre)}</h2>
-          <ul class="filets carnet" role="list">
-            {
-              carnet.map((n) =>
-                n.data.brouillon ? (
-                  <li class="note">
-                    <span class="note__etat mono">brouillon</span>
-                    <span class="note__titre">{typo(n.data.titre)}</span>
-                  </li>
-                ) : (
-                  <li>
-                    <a class="note" href={`/carnet/${n.id}`}>
-                      <span class="note__etat mono">{n.data.date ? dateCourte(n.data.date) : 'note'}</span>
-                      <span class="note__titre">{typo(n.data.titre)}</span>
-                    </a>
-                  </li>
-                ),
-              )
-            }
-          </ul>
+          <ListeCarnet entrees={carnet} />
+          <a class="lien-fort pile__suite" href="/carnet">{typo(page.carnet.lien)}</a>
         </div>
       </Ligne>
     )
@@ -592,39 +577,6 @@ const carnetPublie = carnet.some((n) => !n.data.brouillon);
 
   .carte__texte .mono {
     margin-bottom: 4px;
-  }
-
-  /* ----- Carnet ----- */
-
-  .note {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 24px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--filet);
-    color: var(--encre);
-    text-decoration: none;
-  }
-
-  .carnet a.note:hover .note__titre {
-    color: var(--stylo);
-  }
-
-  .note__etat {
-    flex: 0 0 96px;
-  }
-
-  .note__titre {
-    flex: 1 1 380px;
-    min-width: 0;
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 1.35;
-  }
-
-  li.note .note__titre {
-    color: var(--encre-2);
   }
 
   /* ----- Roadmap ----- */
