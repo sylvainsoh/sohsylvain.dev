@@ -8,7 +8,7 @@ import { capture } from '../lib/images';
 import { typo } from '../lib/texte';
 
 interface Props {
-  captures: { fichier: string; alt: string }[];
+  captures: { fichier: string; alt: string; video?: string }[];
   annotation?: string;
 }
 
@@ -153,7 +153,8 @@ const affiche = centre?.video ? await getImage({ src: capture(centre.fichier), w
     height: auto;
     border-radius: 14px;
     box-shadow: 0 1px 0 var(--filet);
-    background: #201d1d;
+    background-color: #201d1d; /* écran éteint, et squelette sombre tant que la capture arrive */
+    --reflet: rgb(255 255 255 / 0.14);
   }
 
   /* Mouvement autorisé : les écrans de côté se tournent vers la table et suivent le pointeur. */

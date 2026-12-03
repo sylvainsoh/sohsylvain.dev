@@ -29,6 +29,7 @@
 }
 
 html {
+  background: var(--papier);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 24px;
@@ -205,8 +206,9 @@ a:hover {
 }
 
 /* ---------- D'une page à l'autre ---------- */
-/* La nouvelle page arrive opaque et glisse en place par-dessus l'ancienne : à aucun moment
-   l'écran n'est vide ni les deux pages mêlées. L'en-tête ne bouge pas.
+/* La nouvelle page glisse depuis la droite par-dessus l'ancienne, qui recule un peu et reste
+   opaque : à aucun moment l'écran n'est vide ni les deux pages mêlées. Au retour arrière, le
+   mouvement s'inverse. L'en-tête ne bouge pas.
    Navigateurs sans View Transitions : la page change simplement. */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -221,26 +223,104 @@ a:hover {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     mix-blend-mode: normal;
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.3, 0.75, 0.25, 1);
+    animation-fill-mode: both;
   }
 
-  /* dessous : ne se voit que dans la mince bande que la nouvelle page découvre en montant */
   ::view-transition-old(root) {
-    animation: page-sort 0.2s ease-out both;
+    animation-name: page-recule;
   }
 
   ::view-transition-new(root) {
-    animation: page-entre 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-name: page-arrive;
+    box-shadow: -18px 0 40px -18px rgb(22 22 26 / 0.3);
+  }
+
+  /* Retour arrière : la page quittée repart vers la droite et découvre la précédente. */
+  html:active-view-transition-type(retour)::view-transition-old(root) {
+    z-index: 1;
+    animation-name: page-repart;
+    box-shadow: -18px 0 40px -18px rgb(22 22 26 / 0.3);
+  }
+
+  html:active-view-transition-type(retour)::view-transition-new(root) {
+    animation-name: page-revient;
+    box-shadow: none;
   }
 }
 
-@keyframes page-sort {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes page-entre {
+@keyframes page-arrive {
   from {
-    translate: 0 28px;
+    translate: 100% 0;
+  }
+}
+
+@keyframes page-recule {
+  to {
+    translate: -20% 0;
+  }
+}
+
+@keyframes page-repart {
+  to {
+    translate: 100% 0;
+  }
+}
+
+@keyframes page-revient {
+  from {
+    translate: -20% 0;
+  }
+}
+
+/* ---------- Photos en route ---------- */
+/* Tant qu'une photo n'est pas arrivée, sa place est tenue par un aplat gris où passe un reflet,
+   et rien de l'image à moitié chargée ne se montre. Une fois là, elle se développe comme un
+   Polaroid : d'abord pâle et sans couleur, puis nette. Sans JavaScript, rien ne change. */
+
+.js .en-attente {
+  background-color: var(--fond-squelette, #e8e8ee);
+  background-image: linear-gradient(
+    100deg,
+    transparent 35%,
+    var(--reflet, rgb(255 255 255 / 0.9)) 50%,
+    transparent 65%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  object-position: -99999px 0; /* l'image reste cachée, le squelette visible */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* le reflet traverse, une courte pause, et repart ; l'aplat respire en même temps */
+  .js .en-attente {
+    animation: reflet 1.6s ease-in-out infinite;
+  }
+
+  .developpe {
+    animation: developper 0.9s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+  }
+}
+
+@keyframes reflet {
+  0% {
+    background-position: 100% 0;
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+  80%,
+  100% {
+    background-position: 0% 0;
+    opacity: 1;
+  }
+}
+
+@keyframes developper {
+  from {
+    filter: grayscale(1) sepia(0.3) brightness(1.35) contrast(0.55);
   }
 }

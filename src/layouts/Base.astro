@@ -4,6 +4,7 @@ import '@fontsource/fragment-mono';
 import '@fontsource/nanum-pen-script';
 import '../styles/global.css';
 
+import { createHash } from 'node:crypto';
 import { getEntry } from 'astro:content';
 import EnTete from '../components/EnTete.astro';
 import Ligne from '../components/Ligne.astro';
@@ -21,6 +22,14 @@ const {
   titre = `${profil.nom}, ${profil.titre}`,
   description = `${profil.nom}, ${profil.titre} chez Cegid. Je lead l’équipe, je code de bout en bout et je pense produit. En route vers un rôle de ${profil.cible}.`,
 } = Astro.props;
+
+// Le script de tête, prêt avant le premier affichage de la page (Astro ne hache pas les scripts
+// en ligne, on le fait) :
+// - « js » sur <html> : les photos peuvent attendre derrière leur squelette dès le premier affichage ;
+// - retour arrière : la transition part dans l'autre sens.
+// Une transition abandonnée (page trop lente) rejette sa promesse « ready » : on l'ignore.
+const scriptTete = `document.documentElement.classList.add('js');addEventListener('pageswap',(e)=>e.viewTransition&&e.viewTransition.finished.catch(()=>{}));addEventListener('pagereveal',(e)=>{const t=e.viewTransition;if(!t)return;t.ready.catch(()=>{});const a=window.navigation&&navigation.activation;if(a&&a.from&&a.entry.index<a.from.index)t.types.add('retour')})`;
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(scriptTete).digest('base64')}`);
 
 const canonique = new URL(Astro.url.pathname, Astro.site);
 
@@ -64,6 +73,10 @@ const personne = {
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(personne)} />
+    <!-- Pas d'affichage avant que le pied de page soit arrivé : sinon, sur une connexion lente,
+         la transition montre une page encore vide. -->
+    <link rel="expect" href="#pied" blocking="render" />
+    <script is:inline set:html={scriptTete} />
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -73,7 +86,7 @@ const personne = {
       <slot />
     </main>
 
-    <Ligne as="footer" fin="petit" class="pied">
+    <Ligne as="footer" id="pied" fin="petit" class="pied">
       <Fragment slot="marge">v{profil.version}</Fragment>
       <div class="pied__liens">
         <span>Mis à jour le {dateLongue(profil.majLe)}</span>
@@ -91,7 +104,52 @@ const personne = {
     </Ligne>
     <RetourHaut />
 
+    <!-- Pendant le chargement de la page suivante : une étiquette où le stylo gribouille en boucle. La page reste visible. -->
+    <div class="chargeur" aria-hidden="true">
+      <svg viewBox="0 0 120 40" width="72" height="24" focusable="false">
+        <path pathLength="1" d="M4 26 C14 6 28 6 34 20 S50 36 58 20 S76 4 86 20 S104 34 116 14"></path>
+      </svg>
+    </div>
+
     <script>
+      // Le chargeur : il n'apparaît que si la page suivante tarde (plus de 150 ms),
+      // pour ne pas clignoter quand elle arrive tout de suite.
+      let attente = 0;
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const lien = (e.target as Element).closest?.<HTMLAnchorElement>('a[href]');
+        if (!lien || lien.target === '_blank' || lien.hasAttribute('download')) return;
+        const url = new URL(lien.href);
+        if (url.origin !== location.origin || url.pathname === location.pathname) return;
+        if (/\.[a-z0-9]+$/i.test(url.pathname)) return; // un PDF, une image : pas une page
+        clearTimeout(attente);
+        attente = window.setTimeout(() => document.documentElement.classList.add('chargement'), 150);
+      });
+      // Retour arrière (page restaurée depuis le cache) : on range le chargeur.
+      window.addEventListener('pageshow', () => {
+        clearTimeout(attente);
+        document.documentElement.classList.remove('chargement');
+      });
+
+      // Photos : un squelette tant qu'elles ne sont pas arrivées (celles déjà là n'en ont pas),
+      // puis elles se développent comme un Polaroid. La photo du haut l'a déjà dans le HTML.
+      document.querySelectorAll<HTMLImageElement>('img').forEach((img) => {
+        if (img.complete && img.naturalWidth) {
+          img.classList.remove('en-attente');
+          return;
+        }
+        img.classList.add('en-attente');
+        img.addEventListener('load', () => img.classList.replace('en-attente', 'developpe'), { once: true });
+        img.addEventListener('error', () => img.classList.remove('en-attente'), { once: true });
+      });
+      // Vidéos : pareil, jusqu'à ce que leur affiche soit chargée.
+      document.querySelectorAll<HTMLVideoElement>('video[poster]').forEach((video) => {
+        const affiche = new Image();
+        video.classList.add('en-attente');
+        affiche.onload = affiche.onerror = () => video.classList.remove('en-attente');
+        affiche.src = video.poster;
+      });
+
       // Les animations au défilement ne se préparent que si JavaScript tourne et que le mouvement
       // est autorisé : sinon tout est déjà en place.
       if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
@@ -149,6 +207,62 @@ const personne = {
 
   .evitement:focus {
     top: 12px;
+  }
+
+  /* Le chargeur, caché tant qu'on ne quitte pas la page : une petite étiquette en bas, sans voile */
+  .chargeur {
+    position: fixed;
+    left: 50%;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    padding: 10px 18px;
+    border: 1px solid var(--filet);
+    border-radius: 999px;
+    background: var(--papier);
+    box-shadow: 0 10px 24px -12px rgb(22 22 26 / 0.45);
+    translate: -50% 12px;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.2s ease-out,
+      visibility 0s linear 0.2s;
+  }
+
+  :global(.chargement) .chargeur {
+    visibility: visible;
+    opacity: 1;
+    translate: -50% 0;
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.25s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+
+  .chargeur path {
+    fill: none;
+    stroke: var(--stylo);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chargeur path {
+      stroke-dasharray: 1 1;
+      animation: gribouiller 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    }
+  }
+
+  @keyframes gribouiller {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: -1;
+    }
   }
 
   /* Le double trait de fin, en travers de la marge rouge, tout en bas de la page. */

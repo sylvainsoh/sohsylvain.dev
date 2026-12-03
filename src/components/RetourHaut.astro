@@ -1,18 +1,54 @@
 ---
 // L'ascenseur : un bouton pour remonter, visible dès qu'on a descendu un écran.
+// Au clic, la flèche décolle en laissant un trait de stylo, et la page remonte d'un coup souple.
 import Fleche from './main/Fleche.astro';
 ---
 
 <a class="ascenseur" href="#top" aria-label="Remonter en haut de la page" title="Remonter">
-  <Fleche forme="remonter" />
+  <svg class="ascenseur__trainee" viewBox="0 0 12 44" width="12" height="44" aria-hidden="true" focusable="false">
+    <path pathLength="1" d="M6 42 C3 34 9 27 6 19 C3 12 8 7 6 2"></path>
+  </svg>
+  <span class="ascenseur__fleche"><Fleche forme="remonter" /></span>
 </a>
 
 <script>
-  const bouton = document.querySelector<HTMLElement>('.ascenseur');
+  const bouton = document.querySelector<HTMLAnchorElement>('.ascenseur');
   const regler = () => bouton?.classList.toggle('ascenseur--visible', window.scrollY > window.innerHeight);
   window.addEventListener('scroll', regler, { passive: true });
   window.addEventListener('resize', regler);
   regler();
+
+  // Mouvement réduit : le lien fait son saut habituel, sans effet.
+  if (bouton && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const adoucir = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+    bouton.addEventListener('click', (e) => {
+      e.preventDefault();
+      const auClavier = e.detail === 0;
+      const depart = window.scrollY;
+      // Même durée quelle que soit la longueur de la page : entre 0,6 et 1 s.
+      const duree = Math.min(1000, 600 + depart / 20);
+      let debut = 0;
+
+      bouton.classList.remove('ascenseur--decolle');
+      void bouton.offsetWidth; // relance l'animation si on reclique
+      bouton.classList.add('ascenseur--decolle');
+
+      const monter = (maintenant: number) => {
+        debut ||= maintenant;
+        const t = Math.min(1, (maintenant - debut) / duree);
+        window.scrollTo({ top: depart * (1 - adoucir(t)), behavior: 'instant' });
+        if (t < 1) requestAnimationFrame(monter);
+        else {
+          bouton.classList.remove('ascenseur--decolle');
+          // Au clavier, on repart du haut de la page, comme avec un lien d'ancre.
+          if (auClavier) document.querySelector<HTMLElement>('.entete a')?.focus({ preventScroll: true });
+        }
+      };
+      // La flèche part d'abord, la page suit.
+      setTimeout(() => requestAnimationFrame(monter), 140);
+    });
+  }
 </script>
 
 <style>
@@ -46,12 +82,100 @@ import Fleche from './main/Fleche.astro';
     border-radius: 50%;
   }
 
+  .ascenseur__fleche {
+    display: grid;
+    place-items: center;
+  }
+
+  /* Le trait que laisse la flèche en décollant, au-dessus du bouton */
+  .ascenseur__trainee {
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    translate: -50% 0;
+    overflow: visible;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .ascenseur__trainee path {
+    fill: none;
+    stroke: var(--stylo);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .ascenseur {
       transition:
         opacity 0.2s,
         visibility 0.2s,
         border-color 0.2s;
+    }
+
+    .ascenseur__fleche {
+      transition: translate 0.25s cubic-bezier(0.3, 0.7, 0.3, 1);
+    }
+
+    .ascenseur:hover .ascenseur__fleche {
+      translate: 0 -3px;
+    }
+
+    /* Décollage : la flèche file vers le haut et sort, le trait se dessine puis s'efface,
+       et une nouvelle flèche revient se poser. */
+    .ascenseur--decolle .ascenseur__fleche {
+      animation: decoller 0.75s cubic-bezier(0.5, 0, 0.3, 1) both;
+    }
+
+    .ascenseur--decolle .ascenseur__trainee {
+      visibility: visible;
+      animation: trainee-part 0.75s ease-out both;
+    }
+
+    .ascenseur--decolle .ascenseur__trainee path {
+      animation: trainee-trace 0.35s cubic-bezier(0.3, 0.6, 0.3, 1) 0.05s both;
+    }
+  }
+
+  @keyframes decoller {
+    0% {
+      translate: 0 0;
+      opacity: 1;
+    }
+    12% {
+      translate: 0 4px;
+    }
+    45% {
+      translate: 0 -30px;
+      opacity: 0;
+    }
+    46% {
+      translate: 0 18px;
+      opacity: 0;
+    }
+    100% {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes trainee-trace {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes trainee-part {
+    0%,
+    45% {
+      opacity: 1;
+      translate: -50% 0;
+    }
+    100% {
+      opacity: 0;
+      translate: -50% -14px;
     }
   }
 
